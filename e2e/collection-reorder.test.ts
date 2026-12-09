@@ -212,6 +212,8 @@ test('Scenario: A failed removal drops the moves queued behind it', async ({ pag
 });
 
 test('Scenario: A hundred entries stay usable', async ({ page, request }) => {
+	// a hundred cards on two screens, more than one test's budget once three CI workers share the runner
+	test.slow();
 	const titles = Array.from({ length: 100 }, (_, i) => `Album ${String(i + 1).padStart(3, '0')}`);
 	const id = await seedAbc(request, titles);
 	const saved = countSaves(page);

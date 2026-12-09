@@ -225,6 +225,8 @@ test('Done: navigation starts no view transition, scrolling reveals, everything 
 });
 
 test('Done: the whole journey under reduced motion @smoke', async ({ page, request }) => {
+	// it walks every journey above in one test, more than one test's budget once three CI workers share the runner
+	test.slow();
 	await calm(page);
 	await album(page);
 	await animanga(page);

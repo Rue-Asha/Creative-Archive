@@ -100,6 +100,8 @@ test('Scenario: Content never sits under the navigation @nightly', async ({ page
 });
 
 test('Scenario: Focused control is not hidden by the navigation', async ({ page, request }) => {
+	// eighty keyboard steps over two screens, more than one test's budget once three CI workers share the runner
+	test.slow();
 	await reset(request);
 	await seed(request, { entries: albums(40) });
 	for (const [width, height] of [[390, 844], [1280, 800]]) {

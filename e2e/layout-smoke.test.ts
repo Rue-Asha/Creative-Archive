@@ -51,6 +51,8 @@ test('Scenario: Core pages do not scroll sideways @both', async ({ page, request
 });
 
 test('Scenario: Core pages have no serious accessibility violations', async ({ page, request }) => {
+	// an axe scan per core page, more than one test's budget once three CI workers share the runner
+	test.slow();
 	await calm(page);
 	for (const [name, path] of await corePages(request)) {
 		await open(page, path);
