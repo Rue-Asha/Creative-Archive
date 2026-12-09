@@ -17,4 +17,4 @@ it('Scenario: Vendored files match the lock', () => {
 	const run = spawnSync('node', ['scripts/fingerprint/check-drift.mjs'], { encoding: 'utf8' });
 	expect(run.status, run.stdout + run.stderr).toBe(0);
 	expect(JSON.parse(readFileSync('fingerprint.lock', 'utf8')).version).toBe('2.1.0');
-});
+}, 30_000);

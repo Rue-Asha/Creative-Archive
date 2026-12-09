@@ -5,6 +5,12 @@ import { beforeAll, describe, expect, test } from 'vitest';
 type Listed = { title: string; file: string; project: string };
 
 let listed: Listed[] = [];
+let nightlyOnly: Listed[] = [];
+let nightlyExcluded: Listed[] = [];
+let smokeOnly: Listed[] = [];
+
+// each list spawns playwright, which is slow on a cold runner
+const SPAWN_TIMEOUT = 120_000;
 
 function list(...args: string[]): Listed[] {
 	const out = execFileSync('node_modules/.bin/playwright', ['test', '--list', '--reporter=json', ...args], {
@@ -23,7 +29,10 @@ function list(...args: string[]): Listed[] {
 
 beforeAll(() => {
 	listed = list();
-});
+	nightlyOnly = list('--grep', '@nightly');
+	nightlyExcluded = list('--grep-invert', '@nightly');
+	smokeOnly = list('--grep', '@smoke');
+}, SPAWN_TIMEOUT);
 
 const projectsOf = (title: string) => listed.filter((t) => t.title === title).map((t) => t.project).sort();
 const titles = (tag: RegExp) => [...new Set(listed.filter((t) => tag.test(t.title)).map((t) => t.title))];
@@ -139,16 +148,16 @@ describe('tiers', () => {
 		expect(sizeMatrixWithoutNightly(named)).toEqual(['Scenario: Named']);
 		expect(sizeMatrixWithoutNightly(named.replace('Named', 'Named @nightly'))).toEqual([]);
 		for (const { file, source } of e2eSources()) expect(sizeMatrixWithoutNightly(source), file).toEqual([]);
-		const nightly = new Set(list('--grep', '@nightly').map((t) => t.title));
+		const nightly = new Set(nightlyOnly.map((t) => t.title));
 		expect(nightly.has('Scenario: No horizontal page scroll from 320 to 1920 @nightly')).toBe(true);
 		expect(nightly.has('Scenario: One Main navigation at every width @nightly')).toBe(true);
-		const withoutNightly = new Set(list('--grep-invert', '@nightly').map((t) => t.title));
+		const withoutNightly = new Set(nightlyExcluded.map((t) => t.title));
 		expect(withoutNightly.has('Scenario: Core pages do not scroll sideways @both')).toBe(true);
 		expect([...withoutNightly].filter((title) => /@nightly\b/.test(title))).toEqual([]);
 	});
 
 	test('Scenario: Critical journeys are tagged smoke', () => {
-		const smoke = new Set(list('--grep', '@smoke').map((t) => `${t.file} ${t.title}`));
+		const smoke = new Set(smokeOnly.map((t) => `${t.file} ${t.title}`));
 		const journey = testsIn(readFileSync('e2e/journey.test.ts', 'utf8')).map((t) => t.title);
 
 		expect(journey.length).toBeGreaterThan(0);

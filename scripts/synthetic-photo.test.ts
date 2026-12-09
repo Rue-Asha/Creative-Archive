@@ -19,4 +19,4 @@ test('Scenario: Missing photo shape is generated', async () => {
 	const meta = await sharp(join(dir, 'tall-cover.jpg')).metadata();
 	expect(meta.format).toBe('jpeg');
 	expect([meta.width, meta.height]).toEqual([600, 900]);
-});
+}, 30_000);

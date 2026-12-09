@@ -52,7 +52,7 @@ test('Scenario: A test that passes on retry is flaky, not red', async () => {
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
-});
+}, 60_000);
 
 test('Scenario: Throw-away tests are gone', () => {
 	for (const f of [
