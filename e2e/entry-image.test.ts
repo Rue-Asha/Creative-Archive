@@ -59,6 +59,9 @@ test('Scenario: Unsupported file shows an inline error', async ({ page, request 
 });
 
 test('Scenario: Oversize file shows an inline error', async ({ page, request }) => {
+	// 17 MiB goes over CDP in setInputFiles: 1.5 s idle, 4 s of 5 on two loaded cores, over 30 s on the shared CI runner (timed out twice at 35 s, so at least 23x idle).
+	// The field clears itself in the same handler that shows the error, so the later toHaveValue only ran out of budget.
+	test.slow();
 	await open(page, '/add/look?manual=1');
 	await file(page).setInputFiles({ name: 'huge.jpg', mimeType: 'image/jpeg', buffer: Buffer.alloc(17 * MIB) });
 

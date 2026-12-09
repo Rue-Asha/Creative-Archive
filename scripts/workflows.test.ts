@@ -93,3 +93,22 @@ test('Scenario: A red nightly opens nothing', () => {
 	expect(n.match(/^\s+\w[\w-]*: (read|write|none)$/gm)).toHaveLength(1);
 	expect(n).not.toMatch(/\bgh\b|create-pull-request|create-issue|issues:|pull-requests:/);
 });
+
+test('Regression: CI e2e ports stay clear of the runner instances\' PORT range', () => {
+	// each runner instance gets PORT = 4173 + its index and they share one network namespace; the e2e workers take PORT, PORT + 1, ...
+	for (const f of ['gate.yml', 'nightly.yml']) {
+		const port = Number(read(f).match(/^ {6}PORT: "(\d+)"$/m)?.[1]);
+		expect(port, `${f} sets PORT for its job`).toBeGreaterThanOrEqual(4200);
+	}
+});
+
+test('Scenario: A failed nightly uploads the report and traces', () => {
+	const n = read('nightly.yml');
+	expect(n).toMatch(/npm run test:e2e -- --reporter=list,html/);
+	const report = uploadStep(n).find((s) => s.includes('playwright-report/'));
+	expect(report).toBeDefined();
+	expect(report).toMatch(/if: failure\(\)/);
+	expect(report).toMatch(/test-results\//);
+	expect(report).toMatch(/uses: actions\/upload-artifact@[0-9a-f]{40} # v\d/);
+	expect(n.indexOf(report!)).toBeGreaterThan(n.indexOf('test:e2e'));
+});

@@ -29,7 +29,9 @@ describe('HeroSlot', () => {
 		expect(sent).not.toHaveBeenCalled();
 	});
 
-	it('Scenario: Oversize hero file shows an inline error (the slot)', async () => {
+	// 17 MiB goes over CDP in userEvent.upload: 1.2 s idle, 3 s on two loaded cores, over 15 s on the shared CI runner (timed out at the 15 s default, so at least 13x idle).
+	// The payload is already the smallest that proves the 16 MB limit, so the budget grows instead.
+	it('Scenario: Oversize hero file shows an inline error (the slot)', { timeout: 60_000 }, async () => {
 		const sent = vi.spyOn(HTMLFormElement.prototype, 'requestSubmit');
 		const screen = await slot({ world: 'animanga' });
 
