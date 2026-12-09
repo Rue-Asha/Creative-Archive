@@ -75,7 +75,9 @@ test('Scenario: No horizontal page scroll from 320 to 1920 @nightly', async ({ p
 			await page.setViewportSize({ width, height: 800 });
 			const result = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
 			expect(result.scroll, `${name} at ${width}`).toBeLessThanOrEqual(result.client);
-			expect(await pastViewport(page, knownOverflow(name, width)), `${name} at ${width}: wider than the viewport`).toEqual([]);
+			// the layout re-flows a frame or two after setViewportSize (the shelves list's view toggle was caught mid-flow at 768 in 12 of 45
+			// looks on loaded cores, clean on the next look); the settled state must be inside, so retry until it is or the window ends
+			await expect.poll(() => pastViewport(page, knownOverflow(name, width)), { message: `${name} at ${width}: wider than the viewport` }).toEqual([]);
 		}
 	}
 });

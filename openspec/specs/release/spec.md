@@ -140,11 +140,17 @@ branch, PR, merge; tag `v0.1.0`; and a pointer to `creative-archive-deploy` (LXC
 `.github/workflows/nightly.yml` SHALL run on a cron schedule and on `workflow_dispatch` with `permissions: contents: read`,
 on `["self-hosted","homelab-check"]`, in one job `nightly-e2e` that builds the app and runs every e2e test including
 `@nightly`. Its actions SHALL be pinned like the other workflows, with `persist-credentials: false` and no cache. A red
-nightly SHALL only show in the Actions tab: it opens no pull request or issue.
+nightly SHALL upload `playwright-report/` and `test-results/` (the traces) as an artifact when a step fails, and SHALL only
+show in the Actions tab: it opens no pull request or issue.
 
 #### Scenario: Nightly runs every e2e test
 - **WHEN** `nightly.yml` is read
 - **THEN** it triggers on `schedule` and `workflow_dispatch`, its one job `nightly-e2e` runs on `self-hosted` and `homelab-check`, and its e2e step has no `--grep` or `--grep-invert`
+- **proof:** unit
+
+#### Scenario: A failed nightly uploads the report and traces
+- **WHEN** `nightly.yml` is read
+- **THEN** its e2e step runs with `--reporter=list,html` and a later `actions/upload-artifact` step with `if: failure()` uploads `playwright-report/` and `test-results/`
 - **proof:** unit
 
 #### Scenario: A red nightly opens nothing

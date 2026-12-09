@@ -34,7 +34,8 @@ node scripts/coverage-diff.mjs coverage-e2e/coverage-final.json coverage/coverag
 `proof:full` serves the production build once per Playwright worker, on `$PORT + workerIndex` (default 4173) with a
 throwaway database at `.e2e/<port>.db`. Parallel runs need `$PORT` values at least workers × projects plus expected worker restarts apart (a restarted worker gets
 a new index, so a new port); use 10 or more, e.g. 4700, 4710. The fixture refuses a taken port and only accepts a
-`/healthz` answer once its own server has printed its listening line.
+`/healthz` answer once its own server has printed its listening line. CI sets `PORT=4400` for its e2e jobs: the
+`homelab-check` runner instances share a network namespace and each gets `PORT=4173+index`, which a worker range from 4177 ran into.
 
 ## What changed in 0.2.0
 
