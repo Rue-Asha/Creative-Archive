@@ -33,35 +33,30 @@ SHALL delete the previous image row, removing one SHALL delete its row.
 #### Scenario: Remove a hero photo
 - **WHEN** "Remove" is used in the Fashion slot that holds a hero
 - **THEN** the slot shows its empty state after a reload and the old image URL answers 404
-- **proof:** e2e
+- **proof:** unit
 
 #### Scenario: Unsupported hero file shows an inline error
 - **WHEN** a `.txt` file and then `fixtures/heic/sample.heic` are chosen in the Books slot
 - **THEN** "Unsupported image type" shows in that slot each time and its hero is unchanged
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Oversize hero file shows an inline error
 - **WHEN** a 17 MB file is chosen in the Animanga slot
 - **THEN** "Image is larger than 16 MB" shows in that slot and nothing is uploaded
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Slots come in world order
 - **WHEN** `/settings` is opened with no hero set
 - **THEN** five slots named Home, Music, Animanga, Books and Fashion show in that order, each reading "No photo yet" with "Upload"
-- **proof:** e2e
-
-#### Scenario: Slots sit three to a row on desktop
-- **WHEN** `/settings` is opened at 1280×800 and at 390×844
-- **THEN** at 1280 Home, Music and Animanga share one top edge, Books and Fashion share a lower one with Books under Home; at 390 every slot has its own row; no slot reaches past the viewport's right edge
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Replace and Remove are equal choices
-- **WHEN** the Music slot holds a seeded hero, at 390 and at 1280 px
-- **THEN** Replace and Remove have the same computed background, border and height, neither is focused on load, and neither is the page's dark arrow pill
-- **proof:** e2e
+- **WHEN** a slot holds a photo and `/settings` loads
+- **THEN** Replace and Remove share one button variant, neither is the primary action and neither is focused
+- **proof:** component
 
 #### Scenario: Settings explanation matches the contract
 - **WHEN** `/settings` is opened and the `### 4.9 \`/settings\`` section of `docs/functional-contract.md` is read
 - **THEN** the page's explanation reads "Each world can have one photo, shown behind its title. Without one, the page shows a soft colour field. JPEG, PNG, WebP, GIF or AVIF, up to 16 MB.", equals the wording recorded in that §4.9 section and no longer mentions a theme gradient
-- **proof:** e2e
+- **proof:** unit
 

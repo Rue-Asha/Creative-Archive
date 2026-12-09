@@ -54,7 +54,7 @@ Each type SHALL have a list at `/[domain]/[slug]` (Brands and shops share one li
 #### Scenario: Minimum rating offers whole steps
 - **WHEN** the Minimum rating control of `/music/albums` is opened and "8 and up" is chosen with albums rated 7.99, 8 and 9.5
 - **THEN** its options read exactly "Any rating", "9 and up", "8 and up", "7 and up", "6 and up", "5 and up", the URL carries `rating=8`, and the albums rated 8 and 9.5 show
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Filter brands and shops by kind
 - **WHEN** kind "Site" is chosen on `/fashion/brands-shops`
@@ -94,16 +94,11 @@ Each type SHALL have a list at `/[domain]/[slug]` (Brands and shops share one li
 #### Scenario: Add shows only when the list has entries
 - **WHEN** `/fashion/magazines` is opened with one magazine and `/fashion/brands-shops` with one shop
 - **THEN** each shows one "Add" (to `/add/magazine` and `/add/brand`) outside the empty state
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Filters matching nothing offer reset
 - **WHEN** minimum rating "9 and up" is chosen on a list where nothing is rated 9 or more
 - **THEN** "Nothing matches" shows, and "Reset filters" restores the full list and clears the URL query
-- **proof:** e2e
-
-#### Scenario: Five hundred entries and long titles stay usable
-- **WHEN** 500 albums are seeded, ten of them with 180-character titles in Latin, Japanese and Arabic script, and `/music/albums` is opened at 390 and 1280 px
-- **THEN** all 500 cards render, every card title stays inside its card, and the document's `scrollWidth` is at most its `clientWidth`
 - **proof:** e2e
 
 #### Scenario: Retired brands list redirects

@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
-import { calm, countSaves, open, reset, seed } from './helpers.ts';
+import { expect, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
+import { calm, countSaves, open, reset, seed, stays } from './helpers.ts';
 
 test.beforeEach(async ({ page, request }) => {
 	await calm(page);
@@ -27,8 +28,7 @@ async function move(page: Page, title: string, dir: 'up' | 'down') {
 	await page.getByRole('menuitem', { name: `Move ${dir}`, exact: true }).click();
 }
 
-test('Scenario: Drag reorders on the desktop', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'dragging needs a fine pointer');
+test('Scenario: Drag reorders on the desktop', async ({ page, request }) => {
 	await page.setViewportSize({ width: 1280, height: 800 });
 	const id = await seedAbc(request);
 	const saved = countSaves(page);
@@ -47,8 +47,7 @@ test('Scenario: Drag reorders on the desktop', async ({ page, request }, info) =
 	expect(await order(page)).toEqual(['C', 'A', 'B']);
 });
 
-test('Scenario: Move up and down reorder by keyboard and touch', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'phone', 'starts with a tap on the phone');
+test('Scenario: Move up and down reorder by keyboard and touch @phone', async ({ page, request }) => {
 	const id = await seedAbc(request);
 	const saved = countSaves(page);
 	await open(page, `/collections/${id}`);
@@ -73,7 +72,7 @@ test('Scenario: Move up and down reorder by keyboard and touch', async ({ page, 
 	expect(await order(page)).toEqual(['A', 'B', 'C']);
 });
 
-test('Scenario: Phone rows use a row menu and no drag handle', async ({ page, request }, info) => {
+test('Scenario: Phone rows use a row menu and no drag handle @both', async ({ page, request }, info) => {
 	const id = await seedAbc(request);
 	const touch = info.project.name === 'phone';
 	await open(page, `/collections/${id}`);
@@ -208,12 +207,13 @@ test('Scenario: A failed removal drops the moves queued behind it', async ({ pag
 
 	await expect(toast(page, "Couldn't save — try again")).toBeVisible();
 	await expect.poll(() => order(page)).toEqual(['A', 'B', 'C']);
-	await page.waitForTimeout(400);
-	expect(sent).toEqual(['removeMany']);
+	await stays(() => sent, ['removeMany']);
 	await expect(toast(page, 'This collection changed in another tab — reloaded')).toHaveCount(0);
 });
 
 test('Scenario: A hundred entries stay usable', async ({ page, request }) => {
+	// a hundred cards on two screens, more than one test's budget once three CI workers share the runner
+	test.slow();
 	const titles = Array.from({ length: 100 }, (_, i) => `Album ${String(i + 1).padStart(3, '0')}`);
 	const id = await seedAbc(request, titles);
 	const saved = countSaves(page);

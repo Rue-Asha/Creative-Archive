@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
-import { calm, countSaves, open, recordSaves, reset, seed } from './helpers.ts';
+import { expect, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
+import { calm, countSaves, open, recordSaves, reset, seed, stays } from './helpers.ts';
 
 test.beforeEach(async ({ page, request }) => {
 	await calm(page);
@@ -76,10 +77,9 @@ test("Scenario: A move's toast waits for its save", async ({ page }) => {
 
 	await expect(toast(page, 'This collection changed in another tab — reloaded')).toBeVisible();
 	expect(statuses).toEqual([409]);
-	await page.waitForTimeout(400);
-	const said = await page.evaluate(() => (window as unknown as { __said: string[] }).__said.join('|'));
-	expect(said).toContain('This collection changed in another tab');
-	expect(said).not.toContain('moved to the top');
+	const said = () => page.evaluate(() => (window as unknown as { __said: string[] }).__said.join('|'));
+	await expect.poll(said).toContain('This collection changed in another tab');
+	await stays(async () => (await said()).includes('moved to the top'), false);
 });
 
 test('Scenario: Select mode in a collection moves focus in and back out', async ({ page, request }) => {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
 import { calm, cards, open, posture, reset, seed } from './helpers.ts';
 
 test.beforeEach(async ({ page, request }) => {
@@ -52,7 +52,7 @@ test('Scenario: Collection page lists mixed entries in order', async ({ page, re
 	for (const [i, type] of ['Album', 'Manga', 'Piece'].entries()) await expect(rows.nth(i).getByText(type, { exact: true })).toBeVisible();
 });
 
-test('Scenario: Remove an entry from a collection', async ({ page, request }) => {
+test('Scenario: Remove an entry from a collection @both', async ({ page, request }) => {
 	const {
 		entries: [album],
 		collections: [id]

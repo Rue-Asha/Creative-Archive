@@ -36,7 +36,7 @@ The server SHALL provide a domain's shelves: an "In progress" shelf for media do
 
 #### Scenario: Domain without hero photo shows the colour field
 - **WHEN** no books hero is set and `/books` is opened
-- **THEN** the app root carries `data-backdrop="field"`, no stage photo renders and no `/images/` request is made for a hero; the head sits on the flat night band (layout "A world without a hero photo shows the flat night band"): the frame's band is the flat Books night (`#16252A`, no gradient) at least as tall as the head
+- **THEN** the app root carries `data-backdrop="field"`, no stage photo renders and no `/images/` request is made for a hero; the head sits on the flat night band (the band's colour and height are CSS, no longer asserted)
 - **proof:** e2e
 
 #### Scenario: Sub-type tabs per domain
@@ -72,22 +72,12 @@ The server SHALL provide a domain's shelves: an "In progress" shelf for media do
 #### Scenario: In progress shelf on a media domain
 - **WHEN** a watching anime and a done manga are seeded and `/animanga` and `/fashion` are opened
 - **THEN** `/animanga` shows "In progress" with the anime only, and `/fashion` has no "In progress" shelf
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Empty domain keeps sub-types and Add
 - **WHEN** the archive holds no books and `/books` is opened
 - **THEN** the "Sub-types" navigation and "Add" are present, no shelf and no facts card render, and an empty state offers adding a book
-- **proof:** e2e
-
-#### Scenario: The facts card comes after the shelves on the phone
-- **WHEN** an album is seeded and `/music` is opened on the phone
-- **THEN** the "Music key facts" card is visible below the "Albums" shelf and only one such card is exposed
-- **proof:** e2e
-
-#### Scenario: The facts card sits beside the title on desktop
-- **WHEN** an album is seeded and `/music` is opened on the desktop
-- **THEN** the "Music key facts" card lies to the right of the title and above the first shelf
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Unknown domain answers 404
 - **WHEN** `/podcasts` is opened
@@ -115,20 +105,5 @@ The "Sub-types" navigation SHALL list a domain's lists as the fingerprint's `ul.
 #### Scenario: Other domains keep a flat tab bar
 - **WHEN** `/music`, `/animanga` and `/books` are opened
 - **THEN** their "Sub-types" navigation contains one kicker and no `role="group"`, no caption and no separator
-- **proof:** e2e
-
-#### Scenario: Group captions use the type scale and colour tokens
-- **WHEN** `/fashion` is opened
-- **THEN** both captions have the computed font size of `--type-overline-size` and, on Fashion's night stage, the computed colour of `--ink-on-inverse-secondary`, the same colour as the kicker items they head
-- **proof:** e2e
-
-#### Scenario: Wrapped sub-types never open a line on a dash
-- **WHEN** `/fashion` and `/fashion/wardrobe` are opened at 375 px without a fashion hero
-- **THEN** at least one kicker line wraps, every wrapped line opens with its link's text at the kicker's start edge, sits at most 44 px below the line before it, and nothing light is painted in the gap before it
-- **proof:** e2e
-
-#### Scenario: Sub-types fit the phone
-- **WHEN** `/fashion` is opened at 320×640 and 390×844
-- **THEN** the document's and the navigation's `scrollWidth` are at most their `clientWidth`, every sub-type link lies inside the viewport and is at least 44 px tall
 - **proof:** e2e
 

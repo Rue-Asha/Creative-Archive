@@ -81,11 +81,11 @@ and show the stored image afterwards. Replacing an image SHALL delete the old im
 - **proof:** e2e
 
 ### Requirement: Placeholder for entries without image
-An entry without an image SHALL show a placeholder tinted with its domain world's `--accent-soft` and the title's
-initials, on cards and on the detail page — never a broken image.
+An entry without an image SHALL show a placeholder plate in one of the fingerprint's calm tones, picked from its title so
+an entry keeps its tone wherever it shows, with the title's initials, on cards and on the detail page — never a broken image.
 
 #### Scenario: Entry without image shows a tinted placeholder with initials
 - **WHEN** a list holds a book "Kitchen Confidential" without image
-- **THEN** its card shows a placeholder with the text "KC" and a background equal to the books world's `--accent-soft`
-- **proof:** e2e
+- **THEN** its card shows a placeholder image named "Kitchen Confidential" with the text "KC" and no `<img>` element
+- **proof:** component
 

@@ -1,4 +1,5 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { Locator, Page } from '@playwright/test';
 import { calm, cardTitles, cards, open, reset, seed } from './helpers.ts';
 
 test.beforeEach(async ({ page, request }) => {
@@ -87,8 +88,7 @@ test('Scenario: Add and remove a tag on several entries', async ({ page, request
 	await expect(cardTitles(page)).toHaveText(['Book 3']);
 });
 
-test('Scenario: Shift-click selects a range on the desktop', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'shift-click is a desktop pointer gesture');
+test('Scenario: Shift-click selects a range on the desktop', async ({ page, request }) => {
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await seed(request, albums([undefined, undefined, undefined, undefined, undefined, undefined]));
 	await open(page, '/music/albums');
@@ -322,8 +322,7 @@ test('Scenario: A filter drops the picks it hides', async ({ page, request }) =>
 	await expect(toggle(page, 'Album 2')).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('Scenario: Focused card clears the docked bar', async ({ page, request }) => {
-	test.skip(test.info().project.name !== 'phone');
+test('Scenario: Focused card clears the docked bar @phone', async ({ page, request }) => {
 	await seed(request, albums(Array.from({ length: 12 }, () => 'want' as const)));
 	await open(page, '/music/albums');
 	await enter(page);

@@ -74,16 +74,33 @@ describe('test routes', () => {
 		expect(count('entries')).toBe(1);
 	});
 
-	it('reset deletes every row of every table and keeps the migration record', async () => {
+	it('Scenario: Reset empties the archive', async () => {
 		await seeded(FULL);
 		getDb().prepare("INSERT INTO status_events (entry_id, status, at) VALUES (1, 'done', 'now')").run();
-		for (const t of TABLES) expect(count(t), t).toBeGreaterThan(0);
+		const before = await (await counts({} as never)).json();
+		for (const t of TABLES) expect(before[t], t).toBeGreaterThan(0);
 
 		const res = await reset(post({}));
 
 		expect(res.status).toBe(204);
-		for (const t of TABLES) expect(count(t), t).toBe(0);
+		const after = await (await counts({} as never)).json();
+		for (const t of TABLES) expect(after[t], t).toBe(0);
 		expect(count('schema_migrations')).toBeGreaterThan(0);
+	});
+
+	it('Scenario: Seed returns the ids of what it inserted', async () => {
+		const ids = await seeded({
+			entries: [
+				{ type: 'artist', title: 'Frank Ocean' },
+				{ type: 'album', title: 'Blonde', artist: 0 }
+			],
+			collections: [{ name: 'Moodboard', entries: [1] }]
+		});
+
+		expect(ids.entries).toHaveLength(2);
+		expect(ids.collections).toHaveLength(1);
+		const body = await (await counts({} as never)).json();
+		expect(body).toMatchObject({ entries: 2, collections: 1, collection_entries: 1 });
 	});
 
 	it('seed inserts entries, links, tags, collections and heroes and returns their ids', async () => {

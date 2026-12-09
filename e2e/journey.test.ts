@@ -1,4 +1,5 @@
-import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { APIRequestContext, Page } from '@playwright/test';
 import { calm, cardOf, cardTitles, cards, countSaves, cover, editProgress, expectWorld, open, photo, reset, seed } from './helpers.ts';
 
 declare global {
@@ -195,35 +196,37 @@ test.beforeEach(async ({ request }) => {
 	await reset(request);
 });
 
-test('Done: add Blonde, Frank Ocean linked, Listened, rated 4.5', async ({ page }) => {
+test('Done: add Blonde, Frank Ocean linked, Listened, rated 4.5 @smoke', async ({ page }) => {
 	await album(page);
 });
 
-test('Done: Frieren to 28/28 offers Mark as watched, ongoing manga shows 0 / ?', async ({ page }) => {
+test('Done: Frieren to 28/28 offers Mark as watched, ongoing manga shows 0 / ? @smoke', async ({ page }) => {
 	await animanga(page);
 });
 
-test('Done: brand URL gives a preview image, a blocking site takes an upload', async ({ page }) => {
+test('Done: brand URL gives a preview image, a blocking site takes an upload @smoke', async ({ page }) => {
 	await brand(page);
 });
 
-test('Done: owned pieces appear under Wardrobe', async ({ page, request }) => {
+test('Done: owned pieces appear under Wardrobe @smoke', async ({ page, request }) => {
 	await wardrobe(page, request);
 });
 
-test('Done: tagged entry in a mixed collection shows a collage', async ({ page, request }) => {
+test('Done: tagged entry in a mixed collection shows a collage @smoke', async ({ page, request }) => {
 	await organise(page, request);
 });
 
-test('Done: Home shows hero, coverflow and shelves, domain pages show their worlds', async ({ page, request }) => {
+test('Done: Home shows hero, coverflow and shelves, domain pages show their worlds @smoke', async ({ page, request }) => {
 	await homeAndWorlds(page, request);
 });
 
-test('Done: navigation starts no view transition, scrolling reveals, everything is still at reduced motion', async ({ page, request }) => {
+test('Done: navigation starts no view transition, scrolling reveals, everything is still at reduced motion @smoke', async ({ page, request }) => {
 	await morphAndReveal(page, request);
 });
 
-test('Done: the whole journey under reduced motion', async ({ page, request }) => {
+test('Done: the whole journey under reduced motion @smoke', async ({ page, request }) => {
+	// it walks every journey above in one test, more than one test's budget once three CI workers share the runner
+	test.slow();
 	await calm(page);
 	await album(page);
 	await animanga(page);

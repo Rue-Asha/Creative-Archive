@@ -26,6 +26,25 @@ describe('retired fashion lists', () => {
 	});
 });
 
+describe('list page load', () => {
+	beforeEach(() => {
+		useTestDb();
+	});
+
+	afterEach(() => {
+		closeDb();
+		delete process.env.DATABASE_PATH;
+	});
+
+	it('Scenario: Add shows only when the list has entries (the load names the type the Add link opens)', () => {
+		const data = (domain: string, list: string) => load({ params: { domain, list }, url: new URL(`http://localhost/${domain}/${list}`) } as never) as { type: string };
+
+		expect(data('fashion', 'magazines').type).toBe('magazine');
+		expect(data('fashion', 'brands-shops').type).toBe('brand');
+		expect(data('music', 'albums').type).toBe('album');
+	});
+});
+
 describe('list page bulk actions', () => {
 	beforeEach(() => {
 		useTestDb();

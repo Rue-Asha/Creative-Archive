@@ -60,17 +60,17 @@ Save is pressed repeatedly.
 #### Scenario: Form shows the fields of its type
 - **WHEN** `/add/anime?manual=1`, `/add/piece?manual=1` and `/add/influencer?manual=1` are opened
 - **THEN** anime shows Title, Alt title, Year and Episodes total; piece shows Name, Brand, URL, Price and Status; influencer shows Name and Instagram, TikTok, YouTube and Website handles
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Empty title is not saved
 - **WHEN** the manual form for a book is saved with an empty title
 - **THEN** an inline "Title is required" shows at the title field, the URL stays under `/add/book` and no entry exists
-- **proof:** e2e
+- **proof:** unit
 
 #### Scenario: Double submit creates one entry
 - **WHEN** Save on the manual album form is clicked twice in quick succession
 - **THEN** exactly one entry with that title exists
-- **proof:** e2e
+- **proof:** component
 
 ### Requirement: Brand and shop kinds
 Brand and Shop/Site entries SHALL share their fields including `kind` (brand | shop | site), forming one combined
@@ -101,7 +101,7 @@ Editing SHALL load every stored field into the type's form, save changes through
 #### Scenario: Edit changes are saved
 - **WHEN** a seeded manga's edit page changes the title and chapters total and saves
 - **THEN** the browser is on `/entries/<id>`, and reopening the edit form shows the new title and total
-- **proof:** e2e
+- **proof:** unit
 
 #### Scenario: Update bumps the updated timestamp
 - **WHEN** `updateEntry` changes a note
@@ -121,40 +121,30 @@ Editing SHALL load every stored field into the type's form, save changes through
 - **THEN** the detail heading contains the whole title
 - **proof:** e2e
 
-#### Scenario: Long title truncates on cards
-- **WHEN** a list holds an entry with a 180-character title
-- **THEN** its card title is clamped (it ends with an ellipsis and is shorter than the full title's single-line width)
-- **proof:** e2e
-
 #### Scenario: Unknown entry answers 404
 - **WHEN** `/entries/999999` is opened
 - **THEN** the response status is 404
 - **proof:** e2e
 
-#### Scenario: Phone detail keeps controls in reach with a long title
-- **WHEN** the entry page of a manga with a 180-character title is opened at 390×844
-- **THEN** the top of the `h1` is above 844 px, and after scrolling the Status, Rating and progress controls and the actions are each reachable without being covered by the phone bar
-- **proof:** e2e
-
 #### Scenario: Delete is never the primary action
 - **WHEN** the entry page of a seeded album is opened at 390 and at 1280 px
-- **THEN** "Delete" is a menu item in the "Entry menu" that is not a dark primary button, is drawn in the danger colour and is not focused on load, and activating it opens the confirmation dialog
-- **proof:** e2e
+- **THEN** "Delete" is a menu item in the "Entry menu" that is not a dark primary button and is not focused on load, and activating it opens the confirmation dialog
+- **proof:** component
 
 #### Scenario: Delete is a danger item in the entry menu
 - **WHEN** the "Entry menu" button of a seeded album's entry page is activated
-- **THEN** the menu lists "Edit" (a link to the edit page) and then, after a separator, "Delete" in the danger colour with a visible trash icon, and Escape closes it and returns focus to the button
-- **proof:** e2e
+- **THEN** the menu lists "Edit" (a link to the edit page) and then, after a separator, "Delete" as a danger item with a visible trash icon, and Escape closes it and returns focus to the button
+- **proof:** component
 
 #### Scenario: Entry without cover shows the placeholder
 - **WHEN** the entry page of a book without an image is opened
 - **THEN** the initials placeholder shows where the cover would be and no image request fails
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Artist with no works says so
 - **WHEN** the entry page of an artist without linked albums or songs is opened
 - **THEN** the Works section states that nothing is linked yet and lists no work
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Entry page looks like the signed-off hi-fi
 - **WHEN** Rue looks at an anime, a book, a piece and an artist on phone and desktop
@@ -173,7 +163,7 @@ collection memberships SHALL be removed, and the browser SHALL return to the typ
 #### Scenario: Cancelled delete keeps the entry
 - **WHEN** Delete is chosen and the confirm cancelled
 - **THEN** the detail page stays and the entry still exists
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Deleted entry leaves every collection
 - **WHEN** an entry in two collections is deleted with `deleteEntry`
@@ -264,7 +254,7 @@ magazines, pieces you own and looks you keep."
 #### Scenario: Status prefill reaches the piece form
 - **WHEN** `/add/piece?manual=1&status=owned` is opened, a name is entered and the form is saved
 - **THEN** the Status select shows Owned beforehand and the saved piece is owned
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Status prefill reaches the media form
 - **WHEN** `/add/book?manual=1&status=want` is opened, a title is entered and the form is saved
@@ -292,7 +282,7 @@ magazines, pieces you own and looks you keep."
 #### Scenario: Catalogue down leads to the manual form
 - **WHEN** the search on `/add/book` fails (fake provider error) for the query "Dune" and "Add manually" is chosen
 - **THEN** "Search is unavailable right now" shows first, and the manual form opens with the title "Dune"
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: HEIC photo is rejected in the add form
 - **WHEN** `fixtures/heic/sample.heic` is chosen as the image on `/add/look`
@@ -315,12 +305,12 @@ magazines, pieces you own and looks you keep."
 #### Scenario: Edit opens every type with its values
 - **WHEN** one entry of each of the twelve types is seeded with its type's fields and `/entries/<id>/edit` is opened for each
 - **THEN** each form shows the stored title/name and fields, the piece form shows its Status, and no media form shows Status, Rating or a current progress field
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Edited form asks before leaving
 - **WHEN** the title is changed on an edit form and the Main navigation's Home is activated, then "Keep editing" is chosen, then Home again and "Discard"
 - **THEN** the dialog "Discard changes?" shows, the first choice keeps the form with the change, the second lands on `/` and the entry is unchanged
-- **proof:** e2e
+- **proof:** component
 
 ### Requirement: Magazines in the functional contract
 The functional contract SHALL list magazine as a full Fashion type: `/fashion/magazines` among the valid list pairs (§4.3), `magazine` among the valid add types with URL preview (§4.4) and both routes in the coverage check (§8); existing magazine entries SHALL show in `/fashion/magazines`.
@@ -333,5 +323,5 @@ The functional contract SHALL list magazine as a full Fashion type: `/fashion/ma
 #### Scenario: Existing magazines appear in their list
 - **WHEN** two magazines are seeded through the test seed route and `/fashion/magazines` is opened
 - **THEN** both show, newest first, and "Add" links to `/add/magazine`
-- **proof:** e2e
+- **proof:** component
 

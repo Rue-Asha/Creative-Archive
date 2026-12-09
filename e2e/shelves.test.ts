@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
-import { calm, cardTitles, cards, open, reset, seed, shelf } from './helpers.ts';
+import { expect, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
+import { calm, cardTitles, cards, open, reset, seed, shelf, stays } from './helpers.ts';
 const toggle = (page: Page, name: 'Grid' | 'Shelves') =>
 	page.getByRole('toolbar', { name: 'Filters' }).getByRole('button', { name, exact: true });
 
@@ -50,7 +51,7 @@ async function drag(page: Page, row: ReturnType<Page['locator']>) {
 	const y = box.y + box.height / 2;
 	const start = await row.evaluate((el) => el.scrollLeft);
 	const cdp = await page.context().newCDPSession(page);
-	const t0 = Date.now() / 1000;
+	const t0 = new Date().getTime() / 1000;
 	const send = (type: 'mouseMoved' | 'mousePressed' | 'mouseReleased', step: number, buttons: number) =>
 		cdp.send('Input.dispatchMouseEvent', {
 			type,
@@ -68,8 +69,7 @@ async function drag(page: Page, row: ReturnType<Page['locator']>) {
 	return start + DRAG;
 }
 
-test('Scenario: Shelf rows drag-scroll with inertia on desktop', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'drag-scroll is mouse-only');
+test('Scenario: Shelf rows drag-scroll with inertia on desktop', async ({ page, request }) => {
 	await shelfWithManyCards(request);
 	await open(page, '/animanga/manga?view=shelves');
 	const row = shelf(page, 'Want to read').getByRole('list');
@@ -80,14 +80,12 @@ test('Scenario: Shelf rows drag-scroll with inertia on desktop', async ({ page, 
 	await expect(page).toHaveURL(/view=shelves/);
 });
 
-test('Scenario: Reduced motion drag-scroll stops on release', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'drag-scroll is mouse-only');
+test('Scenario: Reduced motion drag-scroll stops on release', async ({ page, request }) => {
 	await calm(page);
 	await shelfWithManyCards(request);
 	await open(page, '/animanga/manga?view=shelves');
 	const row = shelf(page, 'Want to read').getByRole('list');
 
 	const before = await drag(page, row);
-	await page.waitForTimeout(400);
-	expect(await row.evaluate((el) => el.scrollLeft)).toBe(before);
+	await stays(() => row.evaluate((el) => el.scrollLeft), before);
 });

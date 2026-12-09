@@ -1,4 +1,5 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { Locator, Page } from '@playwright/test';
 import { calm, cardOf, cardTitles, cards, open, reset, seed, shelf } from './helpers.ts';
 
 test.beforeEach(async ({ page, request }) => {
@@ -18,8 +19,7 @@ async function seedChrome(request: Parameters<typeof reset>[0]) {
 	});
 }
 
-test('Scenario: Chrome text shows the default cursor', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'cursors are a pointer-device concern');
+test('Scenario: Chrome text shows the default cursor', async ({ page, request }) => {
 	await seed(request, {
 		entries: [{ type: 'anime', title: 'Frieren', status: 'progress', details: { year: 2023 }, progress: { episodes: { current: 3, total: 28 } } }]
 	});
@@ -47,8 +47,7 @@ test('Scenario: Chrome text shows the default cursor', async ({ page, request },
 	expect(await cursor(cards(grid).getByText('2023', { exact: true })), 'grid card meta').toBe('default');
 });
 
-test('Scenario: Links and buttons keep the pointer', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'cursors are a pointer-device concern');
+test('Scenario: Links and buttons keep the pointer', async ({ page, request }) => {
 	await seedChrome(request);
 	await seed(request, { entries: Array.from({ length: 20 }, (_, i) => ({ type: 'album' as const, title: `Record ${i + 1}` })) });
 
@@ -86,8 +85,7 @@ test('Scenario: Prose stays selectable without the text cursor', async ({ page, 
 	}
 });
 
-test('Scenario: Chrome is not selectable, fields are', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'one viewport is enough for computed styles');
+test('Scenario: Chrome is not selectable, fields are', async ({ page, request }) => {
 	const {
 		entries: [entry]
 	} = await seed(request, { entries: [{ type: 'album', title: 'Blonde', status: 'done', note: 'On repeat all winter.' }] });
@@ -128,8 +126,7 @@ const ringed = (locator: Locator, depth?: number) =>
 		return { depth: found, ...style(nodes[found]) };
 	}, depth);
 
-test("Scenario: Focus ring follows the element's own radius", async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'keyboard focus is a desktop concern');
+test("Scenario: Focus ring follows the element's own radius", async ({ page, request }) => {
 	const {
 		entries: [album]
 	} = await seed(request, {

@@ -1,14 +1,14 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
 import { calm, open, plus, reset, seed } from './helpers.ts';
 
-test.beforeEach(({ page, request }, info) => {
-	test.skip(info.project.name !== 'phone', 'the "+" lives in the phone bar');
+test.beforeEach(({ page, request }) => {
 	return Promise.all([calm(page), reset(request)]);
 });
 
 const sheet = (page: Page) => page.getByRole('dialog');
 
-test('Scenario: Plus on Home offers every type grouped by domain', async ({ page }) => {
+test('Scenario: Plus on Home offers every type grouped by domain @phone', async ({ page }) => {
 	await open(page, '/');
 	await plus(page).click();
 
@@ -22,7 +22,7 @@ test('Scenario: Plus on Home offers every type grouped by domain', async ({ page
 	await expect(sheet(page)).toBeHidden();
 });
 
-test('Scenario: Plus inside a domain offers its types', async ({ page }) => {
+test('Scenario: Plus inside a domain offers its types @phone', async ({ page }) => {
 	await open(page, '/fashion/magazines');
 	await plus(page).click();
 
@@ -33,7 +33,7 @@ test('Scenario: Plus inside a domain offers its types', async ({ page }) => {
 	await expect(page).toHaveURL(/\/add\/magazine$/);
 });
 
-test('Scenario: Plus on Wardrobe adds an owned piece', async ({ page }) => {
+test('Scenario: Plus on Wardrobe adds an owned piece @phone', async ({ page }) => {
 	await open(page, '/fashion/wardrobe');
 	await plus(page).click();
 	await sheet(page).getByRole('link', { name: 'Piece' }).click();
@@ -41,7 +41,7 @@ test('Scenario: Plus on Wardrobe adds an owned piece', async ({ page }) => {
 	await expect(page).toHaveURL(/\/add\/piece\?status=owned$/);
 });
 
-test('Scenario: Type sheet closes on Escape, outside tap and back', async ({ page }) => {
+test('Scenario: Type sheet closes on Escape, outside tap and back @phone', async ({ page }) => {
 	await open(page, '/');
 	for (const how of ['Escape', 'outside', 'back'] as const) {
 		await plus(page).click();
@@ -56,7 +56,7 @@ test('Scenario: Type sheet closes on Escape, outside tap and back', async ({ pag
 	}
 });
 
-test('Scenario: Plus is inert on add and edit forms', async ({ page, request }) => {
+test('Scenario: Plus is inert on add and edit forms @phone', async ({ page, request }) => {
 	const {
 		entries: [id]
 	} = await seed(request, { entries: [{ type: 'album', title: 'Blue' }] });

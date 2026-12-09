@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
 import { calm, counts, open, photo, reset } from './helpers.ts';
 
 test.beforeEach(async ({ page, request }) => {
@@ -47,23 +48,6 @@ test('Scenario: Status prefill reaches the media form', async ({ page, request }
 	await expect(page).toHaveURL(/\/entries\/\d+$/);
 	await expect(page.getByRole('main').getByText('Want to read').first()).toBeVisible();
 	expect((await counts(request)).status_events).toBe(1);
-});
-
-test('Scenario: Catalogue down leads to the manual form', async ({ page }) => {
-	await open(page, '/add/book');
-	await page.getByRole('searchbox').fill('error');
-	const message = page.getByText('Search is unavailable right now');
-	await expect(message).toBeVisible();
-	await expect(page.getByLabel('Title', { exact: true })).toHaveCount(0);
-	await page.getByRole('link', { name: 'Add manually' }).click();
-
-	await expect(title(page)).toHaveValue('error');
-	await page.goto('/add/book');
-	await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
-	await page.getByRole('searchbox').fill('timeout');
-	await expect(message).toBeVisible();
-	await page.getByRole('link', { name: 'Add manually' }).click();
-	await expect(title(page)).toHaveValue('timeout');
 });
 
 test('Scenario: HEIC photo is rejected in the add form', async ({ page, request }) => {

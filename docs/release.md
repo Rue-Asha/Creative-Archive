@@ -40,7 +40,7 @@ JSON body (`-f` does not apply it; the policy stays `first_time_contributors`):
 
 ### 2. ⚠ Homelab-Managment: register the repo on check01 (before the PR)
 
-PR checks run on `["self-hosted","homelab-check"]`; without a runner for this repo the PR's `ci` job queues forever.
+PR checks run on `["self-hosted","homelab-check"]`; without a runner for this repo the PR's `build-and-test` job queues forever.
 In a Homelab-Managment chore (own branch and PR there, see `docs/check-runner.md` → Add a repo):
 
 1. Append to `check_runner_repos` in `ansible/inventory/group_vars/check_runner/vars.yml`:
@@ -84,7 +84,7 @@ deletion and non-fast-forward blocked; the four checks required, strict. Write `
         "strict_required_status_checks_policy": true,
         "do_not_enforce_on_create": false,
         "required_status_checks": [
-          { "context": "ci / ci", "integration_id": 15368 },
+          { "context": "checks / build-and-test", "integration_id": 15368 },
           { "context": "security-baseline / workflow-lint", "integration_id": 15368 },
           { "context": "security-baseline / secret-scan", "integration_id": 15368 },
           { "context": "security-baseline / dependency-review", "integration_id": 15368 }
@@ -106,7 +106,7 @@ It is the ruleset of `Rue-Asha/Rues-Cooking-Hub` (`gh api repos/Rue-Asha/Rues-Co
     gh pr checks <n> --watch
     gh pr merge <n> --merge
 
-`ci / ci` and the three `security-baseline` jobs must be green first. Merge with a merge commit (no squash), without
+`checks / build-and-test` and the three `security-baseline` jobs must be green first. Merge with a merge commit (no squash), without
 `--delete-branch`. The merge starts the `ci` push run on `ubuntu-24.04`; wait for it to finish before tagging.
 
 ### 6. ⚠ Tag v0.1.0
