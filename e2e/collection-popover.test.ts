@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
 import { calm, cards, countSaves, open, reset, seed } from './helpers.ts';
 
 const popover = (page: Page) => page.getByRole('menu', { name: 'Add to collection' });

@@ -82,22 +82,22 @@ downloaded".
 #### Scenario: Search shows results with cover, title, creator and year
 - **WHEN** "Blonde" is typed on `/add/album`
 - **THEN** a result shows a cover image, "Blonde", "Frank Ocean" and "2016"
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Typing is debounced
 - **WHEN** "Blonde" is typed one character at a time with 50 ms between keys on `/add/album`
 - **THEN** exactly one request to `/add/album/search` is made, with `q=Blonde`
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Picking a result prefills the form
 - **WHEN** the "Blonde" result is picked
 - **THEN** the form shows title "Blonde", artist "Frank Ocean", year 2016, type Album, 17 tracks, "Add artist" ticked, and every field is editable
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Saved cover is stored locally
 - **WHEN** the picked "Blonde" is saved
 - **THEN** the detail page's cover `src` is `/images/<id>` and that URL answers `image/webp`
-- **proof:** e2e
+- **proof:** unit
 
 #### Scenario: Anime search prefills episodes
 - **WHEN** "Frieren" is searched on `/add/anime`, picked and saved
@@ -107,32 +107,32 @@ downloaded".
 #### Scenario: Ongoing manga autofill leaves totals empty
 - **WHEN** "Vagabond" is searched on `/add/manga`, picked and saved
 - **THEN** the form's chapter and volume totals were empty and the detail page shows "0 / ?" for both
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Original-script author stays editable
 - **WHEN** "Norwegian" is searched on `/add/book` and picked
 - **THEN** the authors field shows "村上春樹" and can be changed to "Haruki Murakami" before saving
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Existing entry shows Already in your archive
 - **WHEN** an album with provider deezer and external id `fake-al-1` is seeded and "Blonde" is searched
 - **THEN** that result shows "Already in your archive" linking to the seeded entry and cannot be picked
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Provider error offers Add manually with the query
 - **WHEN** "error" is searched on `/add/book`
 - **THEN** "Search is unavailable right now" and "Add manually" show, and "Add manually" opens the manual form with title "error"
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Provider timeout offers Add manually with the query
 - **WHEN** "timeout" is searched on `/add/anime`
 - **THEN** "Search is unavailable right now" and "Add manually" show, and "Add manually" opens the manual form with title "timeout"
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: No results offers Add manually with the query
 - **WHEN** "zzzz" is searched on `/add/album`
 - **THEN** "No results" and "Add manually" show, and "Add manually" opens the manual form with title "zzzz"
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Cover download failure saves without cover
 - **WHEN** the "Norwegian" result without a cover is picked and saved, and separately the "Broken" book result (cover the fake remote cannot serve) is picked and saved

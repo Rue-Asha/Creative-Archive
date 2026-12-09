@@ -14,3 +14,7 @@ playwright-report/
 !.env.example
 vite.config.ts.timestamp-*
 data/
+.vitest/
+coverage/
+coverage-e2e/
+.coverage-build/

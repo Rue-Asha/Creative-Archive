@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
 import { calm, cards, open, openSection, reset, seed, shelf } from './helpers.ts';
 import { STORAGE_KEY, TOAST_MS } from '../src/lib/shell/toast.ts';
 
@@ -22,7 +23,7 @@ async function watchTransitions(page: Page) {
 }
 
 const link = (page: Page, name: string) => page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true });
-const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
+const day = (n: number) => new Date(new Date().getTime() - n * 86_400_000).toISOString();
 
 test('Scenario: Navigation starts no view transition', async ({ page, request }) => {
 	await reset(request);

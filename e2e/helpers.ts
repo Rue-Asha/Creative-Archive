@@ -30,13 +30,54 @@ export async function open(page: Page, path: string): Promise<void> {
 	await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
 }
 
+// The frame clips its own overflow (`overflow: clip`), so scrollWidth alone cannot see a box wider than the screen.
+// Lists what runs past the right edge; only an ancestor the user can scroll (a shelf row, a dragged list) excuses a box.
+export async function pastViewport(page: Page, except = ''): Promise<string[]> {
+	return page.evaluate((except) => {
+		const root = document.documentElement;
+		const scrolls = (el: Element) => {
+			for (let node = el.parentElement; node && node !== root; node = node.parentElement)
+				if (['auto', 'scroll'].includes(getComputedStyle(node).overflowX) && node.scrollWidth > node.clientWidth) return true;
+			return false;
+		};
+		return [...document.querySelectorAll('main *, header *, nav *')]
+			.filter((el) => {
+				const box = el.getBoundingClientRect();
+				return box.width > 0 && box.height > 0 && box.right > innerWidth + 1 && !scrolls(el) && !(except && el.matches(except)) && getComputedStyle(el).position !== 'fixed';
+			})
+			.slice(0, 5)
+			.map((el) => `${el.tagName}.${el.className} ${el.textContent?.slice(0, 24)}`);
+	}, except);
+}
+
 export const calm = (page: Page): Promise<void> => page.emulateMedia({ reducedMotion: 'reduce' });
 
 export const photo = (name: string): string => resolve('fixtures/mockups', name);
 
+// A check that something does not happen: `read()` must give `expected` on every look across a window of `window`
+// looks (50 ms apart), and the first look that differs fails the check.
+export async function stays<T>(read: () => T | Promise<T>, expected: T, message?: string, window = 8): Promise<void> {
+	let looks = 0;
+	let broken: unknown;
+	await expect
+		.poll(
+			async () => {
+				try {
+					expect<unknown>(await read(), message).toEqual(expected);
+				} catch (error) {
+					broken ??= error;
+				}
+				return broken || ++looks >= window ? 'done' : 'watching';
+			},
+			{ intervals: [50], timeout: 10_000 }
+		)
+		.toBe('done');
+	if (broken) throw broken;
+}
+
 // Controls answer from local state while their writes queue up one by one, so a reload before the last response
 // lands drops the rest. Call before opening the page; await the returned check with the number of writes made. It
-// waits for that many answers, then gives a stray extra write a moment to show up and fails if one was sent (a
+// waits for that many answers, then watches a window for a stray extra write and fails if one was sent (a
 // request the test aborts never answers and is not counted).
 export function countSaves(page: Page): (count: number) => Promise<void> {
 	let sent = 0;
@@ -54,9 +95,7 @@ export function countSaves(page: Page): (count: number) => Promise<void> {
 	});
 	return async (count) => {
 		await expect.poll(() => done).toBe(count);
-		await page.waitForTimeout(400);
-		expect(sent - aborted, 'saves sent and not aborted').toBe(count);
-		expect(done, 'saves answered').toBe(count);
+		await stays(() => ({ sent: sent - aborted, answered: done }), { sent: count, answered: count }, 'saves sent and answered');
 	};
 }
 

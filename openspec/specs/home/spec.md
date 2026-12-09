@@ -29,7 +29,7 @@ Home SHALL be the way in and show, in this order: one tile per domain (Music, An
 #### Scenario: Home shows the sections in order
 - **WHEN** a music hero, an in-progress anime, two albums, a book and a collection with images are seeded and `/` is opened
 - **THEN** the domain tiles Music, Animanga, Books and Fashion come first (each a link to its domain page showing its count), then "In progress", then "Recently added", then "Collections" with "All collections" to `/collections`
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: In progress shelf lists media in progress
 - **WHEN** an anime watching, a book reading and an album listened are seeded
@@ -44,7 +44,7 @@ Home SHALL be the way in and show, in this order: one tile per domain (Music, An
 #### Scenario: Nothing in progress leaves the section out
 - **WHEN** only done and want entries are seeded and `/` is opened
 - **THEN** no "In progress" region renders and the other sections do
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Recently added shelves per domain
 - **WHEN** entries in Music and Fashion only are seeded
@@ -54,17 +54,17 @@ Home SHALL be the way in and show, in this order: one tile per domain (Music, An
 #### Scenario: Collections section shows collages
 - **WHEN** the collections "Summer" (entries with images), "Late Night" (entries with images) and "Empty one" (no entries) are seeded in that order, so the list (newest first) reads Empty one, Late Night, Summer
 - **THEN** the Collections section lists "Late Night" first (the first collection with images by newest, featured), then "Empty one" and "Summer" in newest-first order, each collection with its collage (or placeholder) and count, each linking to its page
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: No collections shows a New collection prompt
 - **WHEN** entries but no collections are seeded and `/` is opened
 - **THEN** the Collections section shows "New collection" (to `/collections`) and no collage
-- **proof:** e2e
+- **proof:** component
 
 #### Scenario: Settings is reached from the Home header
-- **WHEN** `/` is opened at 390×844 and at 1280×800 and the "Settings" link inside the Home head (located within the page header, not the top bar's same-named link) is activated
-- **THEN** the browser lands on `/settings`; at 1280×800 the page has two links named "Settings" (top bar and Home head) and the test addresses the head's one by scope
-- **proof:** e2e
+- **WHEN** `/` is opened and the "Settings" link inside the Home head is looked up
+- **THEN** it is a link to `/settings` and the only link of that name in the page's own content
+- **proof:** component
 
 #### Scenario: Empty archive shows a welcome per domain
 - **WHEN** the archive is empty and `/` is opened
@@ -74,11 +74,6 @@ Home SHALL be the way in and show, in this order: one tile per domain (Music, An
 #### Scenario: Home head offers Add on the desktop only
 - **WHEN** `/` is opened at 1280×800, the Home head's "Add" arrow pill is activated and "Album" is chosen, then `/` is opened at 390×844
 - **THEN** at 1280 the type sheet titled "Add to your archive" with every domain's types opens and the browser lands on `/add/album`; at 390 the Home head has no "Add" pill (the phone bar's "+" is the add)
-- **proof:** e2e
-
-#### Scenario: Long titles and missing images stay inside Home
-- **WHEN** entries with 180-character titles and no images and a collection without images are seeded and `/` is opened at 320, 390 and 1280 px
-- **THEN** every tile and card shows the initials placeholder where an image would be, no image is broken, and the document's `scrollWidth` is at most its `clientWidth`
 - **proof:** e2e
 
 #### Scenario: Home looks like the signed-off hi-fi

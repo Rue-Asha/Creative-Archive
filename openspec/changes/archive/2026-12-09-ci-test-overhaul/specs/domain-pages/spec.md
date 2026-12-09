@@ -1,0 +1,82 @@
+## MODIFIED Requirements
+
+### Requirement: Domain landing pages
+`/music`, `/animanga`, `/books` and `/fashion` SHALL show, in the domain's world, the domain's night banner (its hero photo full bleed under the world's veil, the type light at the banner's foot, or the flat night band without one; Source: Rue, gate 7, 2026-11-17, direction B; fingerprint 2.1.0.), the sub-type navigation named "Sub-types" (Music: Albums / Artists / Songs; Animanga: Anime / Manga; Books: Books; Fashion: Wardrobe / Pieces / Looks / Brands & shops / Influencers / Magazines) linking to the lists, placed below the title and its lede, as it is on every list page of the domain (Rue, gate 7, 2026-11-17), an "Add" menu named "Add to <Domain>" with the domain's types (Fashion: Brand or shop as one item, Influencer, Magazine, Piece, Look), the "In progress" shelf (media domains, only when something is in progress) and one shelf per sub-type that has entries, each with its count and "See all" to its list. An empty domain SHALL keep the sub-types and Add and show an empty state instead of shelves; an empty sub-type SHALL have no shelf. The charcoal key-facts card ("<Domain> key facts": entries, in progress on media domains, sub-types) SHALL sit beside the title from 768 px and after the last shelf on the phone (Rue 2026-11-16), and an empty domain SHALL show none. Other paths SHALL answer 404.
+
+#### Scenario: Domain page shows its hero photo
+- **WHEN** a music hero is seeded and `/music` is opened
+- **THEN** the frame's stage photo `src` is `/images/<hero id>`
+- **proof:** e2e
+
+#### Scenario: Domain without hero photo shows the colour field
+- **WHEN** no books hero is set and `/books` is opened
+- **THEN** the app root carries `data-backdrop="field"`, no stage photo renders and no `/images/` request is made for a hero; the head sits on the flat night band (the band's colour and height are CSS, no longer asserted)
+- **proof:** e2e
+
+#### Scenario: Sub-type tabs per domain
+- **WHEN** each domain page is opened
+- **THEN** the "Sub-types" navigation reads exactly as listed above in that order and each item links to `/<domain>/<slug>`
+- **proof:** e2e
+
+#### Scenario: Sub-types sit below the title
+- **WHEN** each domain page and each list page of each domain is opened at 390 and 1280 px
+- **THEN** the "Sub-types" navigation's top edge lies below the bottom edge of the page's `h1` and of its lede, and it follows the `h1` in the DOM (source: Rue, gate 7, 2026-11-17)
+- **proof:** e2e
+
+#### Scenario: Sub-type links show their counts
+- **WHEN** two albums and an artist are seeded and `/music` is opened
+- **THEN** in the "Sub-types" navigation the links keep the names "Albums", "Artists" and "Songs", and each item shows its list's count as text after its link: 2, 1 and 0 (no count drawn by CSS from a `data-*` attribute; the list page's sub-type navigation shows none)
+- **proof:** e2e
+
+#### Scenario: Add offers the domain's types
+- **WHEN** "Add" is chosen on `/fashion`
+- **THEN** a menu "Add to Fashion" offers Brand or shop, Influencer, Magazine, Piece and Look, Brand or shop opens `/add/brand` and Magazine opens `/add/magazine`
+- **proof:** e2e
+
+#### Scenario: Domain shelves show its entries
+- **WHEN** two albums and an artist are seeded and `/music` is opened
+- **THEN** shelves "Albums" and "Artists" show them with their counts and "See all" links, and no "Songs" shelf renders
+- **proof:** e2e
+
+#### Scenario: Shelf counts name their type or entries
+- **WHEN** two albums and an artist are seeded and `/music` is opened, then two anime and a manga and `/animanga` is opened
+- **THEN** the "Albums" shelf reads "2 albums" and the "Artists" shelf "1 artist"; the "Anime" shelf reads "2 entries" and the "Manga" shelf "1 entry" (a type whose plural is its singular counts in entries; copy from `COPY.typeCount` and `COPY.entryCount`)
+- **proof:** e2e
+
+#### Scenario: In progress shelf on a media domain
+- **WHEN** a watching anime and a done manga are seeded and `/animanga` and `/fashion` are opened
+- **THEN** `/animanga` shows "In progress" with the anime only, and `/fashion` has no "In progress" shelf
+- **proof:** component
+
+#### Scenario: Empty domain keeps sub-types and Add
+- **WHEN** the archive holds no books and `/books` is opened
+- **THEN** the "Sub-types" navigation and "Add" are present, no shelf and no facts card render, and an empty state offers adding a book
+- **proof:** component
+
+#### Scenario: Unknown domain answers 404
+- **WHEN** `/podcasts` is opened
+- **THEN** the response status is 404
+- **proof:** e2e
+
+#### Scenario: Domain page looks like the signed-off hi-fi
+- **WHEN** Rue opens each domain page with real data on phone and desktop
+- **THEN** it matches the gate-5 hi-fi of SC2
+- **proof:** manual (visual judgement by Rue at gate 7)
+
+### Requirement: Grouped sub-type tabs
+The "Sub-types" navigation SHALL list a domain's lists as the fingerprint's `ul.kicker` in the order its list config (`LIST_GROUPS`) declares: Fashion as two labelled groups, "My things" (Wardrobe, Pieces, Looks) and "Discover" (Brands & shops, Influencers, Magazines), each a `role="group"` named by its caption with its own kicker (Rue 2026-11-16: Fashion keeps its captions, they help); Music, Animanga and Books as one unlabelled kicker with no group, caption or divider. No divider renders between groups. Captions SHALL use the fingerprint's overline size and the secondary ink; in a world's head, on the night stage, the secondary ink is the light one (`--ink-on-inverse-secondary`, like the kicker they head; Source: Rue, gate 7, 2026-11-17, direction B; fingerprint 2.1.0). Every sub-type link SHALL meet the fingerprint target size (44 px tall on touch), and the navigation SHALL NOT overflow the page horizontally at 320, 390 or 1280 px. A wrapped line of sub-types, on the domain page and in a list's head, SHALL open with a part, never with an orphan dash, and its lines SHALL sit one target apart with no extra gap (Rue, gate 7 re-verify, 2026-11-17).
+
+#### Scenario: Fashion list config declares the groups
+- **WHEN** `LIST_GROUPS` and `LISTS` are read
+- **THEN** fashion has the groups "My things" (wardrobe, pieces, looks) and "Discover" (brands-shops, influencers, magazines); music, animanga and books each have one group with label null; and every domain's `LISTS` equals its groups' lists in order
+- **proof:** unit
+
+#### Scenario: Fashion tabs come in two labelled groups
+- **WHEN** `/fashion` is opened
+- **THEN** the "Sub-types" navigation holds the groups "My things" (Wardrobe, Pieces, Looks) and "Discover" (Brands & shops, Influencers, Magazines), their captions are visible and are not links, and no separator renders
+- **proof:** e2e
+
+#### Scenario: Other domains keep a flat tab bar
+- **WHEN** `/music`, `/animanga` and `/books` are opened
+- **THEN** their "Sub-types" navigation contains one kicker and no `role="group"`, no caption and no separator
+- **proof:** e2e

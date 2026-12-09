@@ -21,46 +21,6 @@ Each app screen SHALL render inside its world: a domain landing page, its lists,
 - **THEN** each app root carries its domain's `data-world` and `data-stage="night"`
 - **proof:** e2e
 
-#### Scenario: Home, collections and settings stay light
-- **WHEN** `/`, `/collections`, a collection and `/settings` are opened
-- **THEN** no app root carries `data-world` or `data-stage` and the title is ink
-- **proof:** e2e
-
-#### Scenario: The banner keeps the photo visible
-- **WHEN** heroes are seeded for all four domains and each domain page is opened at 390 and 1280 px
-- **THEN** the stage photo is visible, the world's veil under the type is between 0.72 and 0.84 opaque (strong at most 0.9, soft at most 0.5, clear 0), at 1280 px the stage is at least 340 px tall and its scrim fades to clear, and at 390 px the lead starts at least 200 px below the stage's top; with the photo turned white, the scrim painted under every line of the lead is between 0.72 and 0.9 opaque and the stage shows clear (0) photo beside or above the lead
-- **proof:** e2e
-
-#### Scenario: A world without a hero photo shows the flat night band
-- **WHEN** no fashion hero is set and `/fashion` is opened
-- **THEN** no stage renders, the frame's band is the flat Fashion night (`#29211D`, no gradient) at least as tall as the head, the title is white and the head's text passes the contrast check
-- **proof:** e2e
-
-#### Scenario: A world without a hero photo keeps a banner-tall head
-- **WHEN** no fashion hero is set and `/fashion` is opened at 768 and 1280 px
-- **THEN** the head is at least `--facts-max` + `--space-16` and at most `--facts-max` + `--stage-overlap` + `--space-16` tall, and the lead ends at the head's foot
-- **proof:** e2e
-
-#### Scenario: The tablet banner keeps clear photo above the title
-- **WHEN** heroes are seeded for all four domains and each domain page is opened at 768 px
-- **THEN** with the photo turned white, a band of at least 64 px with no veil (0) lies between the bar and the title
-- **proof:** e2e
-
-#### Scenario: Head text on the night is light or sits on its own surface
-- **WHEN** each domain page, a list, Fashion's wardrobe, a book and an album with an artist, the add form and the edit form are opened with heroes at 390 and 1280 px
-- **THEN** the title is white and every visible text in the bar and the head holds 4.5:1 (3:1 large) against what it sits on, laid over both the world's night and its veil over white
-- **proof:** e2e
-
-#### Scenario: Overlays in a world stay readable
-- **WHEN** on Books the Add menu, the type sheet (phone), the entry menu, the delete dialog, the status menu, the collection menu, the new-collection dialog, the selection bar, the status sheet and the toast are opened in turn
-- **THEN** every visible text in each holds AA against its own surface laid over the night and over the veil (the walk ends at the overlay, never at the light page behind it), and the delete dialog's scrim is the Books night
-- **proof:** e2e
-
-#### Scenario: Focus rings in a world stand out from what they sit on
-- **WHEN** `/books` and `/books/books` are walked with Tab
-- **THEN** every focus ring in the bar and the head holds 3:1 against its backdrop; a pill with a halo holds 3:1 with its ring or its halo against the backdrop and 3:1 between ring and halo, and its halo is the Books night
-- **proof:** e2e
-
 #### Scenario: The status bar takes the screen's colour
 - **WHEN** `/`, `/collections`, `/settings`, each domain page and a book's page are opened, and Books is reached from Home through the navigation
 - **THEN** the head holds one `theme-color` meta: `#E7E2DC` (the page colour) on the light screens and the world's night (Music `#2A191C`, Animanga `#11142B`, Books `#16252A`, Fashion `#29211D`) on the world screens, also after the client-side navigation
@@ -137,11 +97,6 @@ In the desktop posture the top bar SHALL show the brand "Creative Archive" (link
 - **THEN** the top bar holds a link "Creative Archive" to `/`, the links Home, Music, Animanga, Books, Fashion and Collections in that order, a "Settings" link to `/settings`, and no phone bar is visible
 - **proof:** e2e
 
-#### Scenario: Top bar fits from 1024 to 1280 px
-- **WHEN** `/fashion/brands-shops` and `/collections` are opened at 1024×768, 1099×800, 1100×800, 1152×800 and 1280×800
-- **THEN** on each (and at 1099 and 1100 px) the brand, every section link and Settings share one row (their vertical centres within 4 px), no two of their rectangles overlap, and the document's `scrollWidth` is at most its `clientWidth`
-- **proof:** e2e
-
 #### Scenario: Top bar looks like the signed-off hi-fi
 - **WHEN** Rue opens the running app at 1024 and 1280 px wide
 - **THEN** the top bar matches the gate-5 hi-fi of G1
@@ -158,16 +113,6 @@ The dock (fingerprint 2.0.0 `.dock`) SHALL apply below 1024 px (`max-width: 1023
 #### Scenario: Current section pill is marked on the phone
 - **WHEN** `/animanga/manga`, `/collections` and `/settings` are opened at 390×844
 - **THEN** Animanga, Home and Home respectively carry `aria-current="page"`
-- **proof:** e2e
-
-#### Scenario: Phone bar fits at 320 px
-- **WHEN** `/fashion` is opened at 320×640 and at 844×390
-- **THEN** every pill and the "+" are at least 44×44 px, none overlaps another, the bar's right edge is inside the viewport, every pill keeps its accessible name, and the document's `scrollWidth` is at most its `clientWidth`
-- **proof:** e2e
-
-#### Scenario: Pills are icon-only below 360 px and labelled from 360 px
-- **WHEN** `/` is opened at 320×640, 359×640, 360×640 and at 390×844
-- **THEN** at 320 and 359 px no pill shows visible label text while each keeps its name ("Home", "Music", "Animanga", "Books", "Fashion") as its accessible name, and at 360 and 390 px every pill shows its label as visible text that does not overflow the pill (Animanga in full)
 - **proof:** e2e
 
 #### Scenario: Phone bar hides while a text field has focus

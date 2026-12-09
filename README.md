@@ -23,8 +23,18 @@ npm run proof:full   # proof + Playwright e2e on phone and desktop viewports
 npm run package      # build, then dist/creative-archive-<version>.tgz + .sha256
 ```
 
-`proof:full` serves the production build on `$PORT` (default 4173) with a throwaway database at
-`.e2e/$PORT.db`, so several runs on different ports don't interfere.
+Coverage is measurement only; neither command runs in CI, and the release build carries no sourcemaps:
+
+```sh
+npm run coverage -- <file filters>     # unit + component tests with v8 coverage -> coverage/coverage-final.json and HTML
+npm run coverage:e2e -- <e2e files>    # sourcemapped build in .coverage-build/, those e2e files on it -> coverage-e2e/coverage-final.json
+node scripts/coverage-diff.mjs coverage-e2e/coverage-final.json coverage/coverage-final.json   # src/ lines the e2e run covered and the replacement did not; exit 1 if any
+```
+
+`proof:full` serves the production build once per Playwright worker, on `$PORT + workerIndex` (default 4173) with a
+throwaway database at `.e2e/<port>.db`. Parallel runs need `$PORT` values at least workers × projects plus expected worker restarts apart (a restarted worker gets
+a new index, so a new port); use 10 or more, e.g. 4700, 4710. The fixture refuses a taken port and only accepts a
+`/healthz` answer once its own server has printed its listening line.
 
 ## What changed in 0.2.0
 

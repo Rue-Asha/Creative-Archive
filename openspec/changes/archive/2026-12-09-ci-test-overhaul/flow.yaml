@@ -1,0 +1,10 @@
+track: feature
+triage: "feature — pilot in Creative-Archive of a CI/test-suite overhaul meant for all five app repos. Appetite: 1–2 weeks, several sessions, four waves."
+base: origin/main
+gate0: 2026-12-09
+gate1: 2026-12-09
+gate2: 2026-12-09
+learnings:
+  - "Component tests that render /images/<id> make the Vitest dev server open data/creative-archive.db and break the harness 'nothing written under data/' check → stub img src in component tests. (weil: U8 and U9 hit it, seen in two units) [2026-12-09 · ci-test-overhaul]"
+  - "Coverage baselines hold absolute worktree paths, so coverage-diff reads 0 on them → strip the prefix up to /src/ or keep baselines path-independent. (weil: U11 needed a scratch union script) [2026-12-09 · ci-test-overhaul]"
+  - "flow-unit ports are adjacent (4700+n), which breaks once e2e uses PORT+workerIndex → briefs use 4700+10·n. (weil: reviewer found adjacent ports collide) [2026-12-09 · ci-test-overhaul]"

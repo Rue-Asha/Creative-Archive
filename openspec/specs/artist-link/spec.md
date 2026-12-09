@@ -47,17 +47,17 @@ the artist name as text only. Two artists with the same name and different Deeze
 #### Scenario: Autofill creates the artist with status none and photo
 - **WHEN** "Blonde" is searched on `/add/album`, the result picked and saved with "Add artist" ticked
 - **THEN** the album links to a new artist "Frank Ocean" whose status is "No status" and whose image is stored locally
-- **proof:** e2e
+- **proof:** unit
 
 #### Scenario: Autofill links an existing artist
 - **WHEN** an artist "Frank Ocean" with the fake Deezer id `fake-ar-1` is seeded and the track "Nikes" is added by search
 - **THEN** the song links to the seeded artist and still exactly one "Frank Ocean" artist exists
-- **proof:** e2e
+- **proof:** unit
 
 #### Scenario: Unticking Add artist stores the name only
 - **WHEN** "Blonde" is picked, "Add artist" unticked and saved
 - **THEN** the album shows "Frank Ocean" as plain text and no artist entry exists
-- **proof:** e2e
+- **proof:** unit
 
 ### Requirement: Artist on manual entry
 The manual album and song form SHALL offer picking an existing artist (by name) or typing a name that is stored as

@@ -318,7 +318,7 @@ Accessibility contract: every control has an accessible name (see section 6); pr
 
 ## 6. Copy list
 
-All UI copy moves to English. Every string the e2e suite matches exactly is already English; the redesign keeps them (target equals current). Patterns with `<...>` are templates. `test-routes.test.ts` targets test routes and is excluded. German strings found: 0.
+All UI copy moves to English. Every string the e2e suite matches exactly is already English; the redesign keeps them (target equals current). Patterns with `<...>` are templates. German strings found: 0.
 
 Strings the e2e suite does not match but the UI shows (already English, keep as the target text): "Everything you love, kept close", the home intro, "Your archive starts here", the four welcome lines (4.1), "Latest additions", "Latest entries", "Domain", "Archive", "Hero photos" and its explanation, "No <plural> yet", "Add the first one to start the list.", "Searching…", "Looking up the page…", "Saving…", "Choose another", "Picked result", "Add image", "Upload", "Enter a whole number", "No collections yet", "Group entries of any kind into one place.", "Nothing in here yet", "Use "Add to collection" on any entry's page.", "Delete this <type>?", "It leaves your collections and its history goes with it.", "Delete this collection?", "Its entries stay in your archive.", "What you changed on this entry isn't saved yet.", "Invalid status for <type>", "Rating must be between 0 and 10 with up to two decimals". Redesign may reword these.
 
@@ -326,19 +326,19 @@ Strings added by the redesign units 21 and 22 (kept inline in their components, 
 
 | current string | English target | used in spec file |
 |---|---|---|
-| Main | Main | detail.test.ts, entry-edit.test.ts, entry-form.test.ts, nav.test.ts, transitions.test.ts, type-scale.test.ts, unsaved.test.ts |
+| Main | Main | detail.test.ts, entry-edit.test.ts, entry-form.test.ts, nav.test.ts, transitions.test.ts, unsaved.test.ts |
 | Home | Home | nav.test.ts, settings.test.ts, unsaved.test.ts |
-| Music | Music | domain-pages.test.ts, nav.test.ts, placeholders.test.ts, settings.test.ts, transitions.test.ts, type-scale.test.ts, unsaved.test.ts |
+| Music | Music | domain-pages.test.ts, nav.test.ts, HeroSlot.component.test.ts, settings.test.ts, transitions.test.ts, unsaved.test.ts |
 | Animanga | Animanga | detail.test.ts, nav.test.ts, settings.test.ts |
-| Books | Books | domain-pages.test.ts, nav.test.ts, placeholders.test.ts, settings.test.ts, transitions.test.ts |
+| Books | Books | domain-pages.test.ts, nav.test.ts, HeroSlot.component.test.ts, settings.test.ts, transitions.test.ts |
 | Fashion | Fashion | nav.test.ts, settings.test.ts |
 | Collections | Collections | home.test.ts, nav.test.ts, unsaved.test.ts |
 | Settings | Settings | nav.test.ts |
 | Sub-types | Sub-types | domain-pages.test.ts |
-| Filters | Filters | form-controls.test.ts, globals.test.ts, list-filters.test.ts, shelves.test.ts |
+| Filters | Filters | form-controls.component.test.ts, globals.test.ts, list-filters.test.ts, shelves.test.ts |
 | Tag | Tag | list-filters.test.ts |
 | Minimum rating | Minimum rating | list-filters.test.ts |
-| Sort | Sort | form-controls.test.ts, list-filters.test.ts |
+| Sort | Sort | form-controls.component.test.ts, list-filters.test.ts |
 | Grid | Grid | shelves.test.ts |
 | Shelves | Shelves | shelves.test.ts |
 | All | All | globals.test.ts |
@@ -347,10 +347,10 @@ Strings added by the redesign units 21 and 22 (kept inline in their components, 
 | Next entry | Next entry | none |
 | Add | Add | domain-pages.test.ts, lists.test.ts |
 | Add to Fashion | Add to Fashion | domain-pages.test.ts |
-| Add manually | Add manually | autofill-errors.test.ts |
-| Add to collection | Add to collection | collection-popover.test.ts, journey.test.ts, type-scale.test.ts |
-| Add a tag | Add a tag | form-controls.test.ts, journey.test.ts, tags.test.ts, type-scale.test.ts |
-| Add artist | Add artist | artist-autofill.test.ts, autofill.test.ts |
+| Add manually | Add manually | SearchPanel.component.test.ts |
+| Add to collection | Add to collection | collection-popover.test.ts, journey.test.ts |
+| Add a tag | Add a tag | form-controls.component.test.ts, journey.test.ts, tags.test.ts |
+| Add artist | Add artist | save.server.test.ts, autofill.test.ts |
 | Cancel | Cancel | collections.test.ts, delete.test.ts, preview.test.ts, unsaved.test.ts |
 | Clear rating | Clear rating | rating.test.ts |
 | Create | Create | collection-popover.test.ts, collections.test.ts, journey.test.ts |
@@ -360,13 +360,13 @@ Strings added by the redesign units 21 and 22 (kept inline in their components, 
 | Discard changes? | Discard changes? | preview.test.ts, unsaved.test.ts |
 | Keep editing | Keep editing | unsaved.test.ts |
 | Edit | Edit | detail.test.ts |
-| New collection | New collection | collection-popover.test.ts, collections.test.ts, journey.test.ts, type-scale.test.ts |
+| New collection | New collection | collection-popover.test.ts, collections.test.ts, journey.test.ts |
 | Remove | Remove | settings.test.ts |
 | Remove image | Remove image | entry-image.test.ts |
-| Rename | Rename | collections.test.ts, type-scale.test.ts |
+| Rename | Rename | collections.test.ts |
 | Replace | Replace | settings.test.ts |
 | Reset filters | Reset filters | list-filters.test.ts |
-| Save | Save | artist-autofill.test.ts, artist-manual.test.ts, autofill.test.ts, collections.test.ts, entry-edit.test.ts, entry-form.test.ts, entry-image.test.ts, journey.test.ts, preview.test.ts, tags.test.ts, unsaved.test.ts |
+| Save | Save | save.server.test.ts, artist-manual.test.ts, autofill.test.ts, collections.test.ts, entry-edit.test.ts, entry-form.test.ts, entry-image.test.ts, journey.test.ts, preview.test.ts, tags.test.ts, unsaved.test.ts |
 | Mark as read | Mark as read | progress.test.ts |
 | Mark as watched | Mark as watched | journey.test.ts, progress.test.ts |
 | Unlink artist | Unlink artist | artist-manual.test.ts |
@@ -375,27 +375,27 @@ Strings added by the redesign units 21 and 22 (kept inline in their components, 
 | Chapters total | Chapters total | autofill.test.ts, entry-edit.test.ts |
 | Volumes total | Volumes total | autofill.test.ts |
 | Description | Description | preview.test.ts |
-| Episodes | Episodes | autofill.test.ts, cards.test.ts, detail.test.ts, journey.test.ts, progress.test.ts, type-scale.test.ts |
-| Instagram | Instagram | entry-edit.test.ts, entry-form.test.ts, handles.test.ts |
-| TikTok | TikTok | entry-edit.test.ts, entry-form.test.ts, handles.test.ts |
-| Website | Website | entry-edit.test.ts, entry-form.test.ts, handles.test.ts |
+| Episodes | Episodes | autofill.test.ts, cards.test.ts, detail.test.ts, journey.test.ts, progress.test.ts |
+| Instagram | Instagram | entry-edit.test.ts, entry-form.test.ts, handles.component.test.ts |
+| TikTok | TikTok | entry-edit.test.ts, entry-form.test.ts, handles.component.test.ts |
+| Website | Website | entry-edit.test.ts, entry-form.test.ts, handles.component.test.ts |
 | Kind | Kind | entry-edit.test.ts |
-| Name | Name | collection-popover.test.ts, collections.test.ts, entry-edit.test.ts, entry-form.test.ts, journey.test.ts, preview.test.ts, type-scale.test.ts |
+| Name | Name | collection-popover.test.ts, collections.test.ts, entry-edit.test.ts, entry-form.test.ts, journey.test.ts, preview.test.ts |
 | Note | Note | entry-edit.test.ts, unsaved.test.ts |
 | Photo file | Photo file | entry-image.test.ts |
 | Preview | Preview | entry-image.test.ts |
-| Page URL | Page URL | handles.test.ts, journey.test.ts, preview.test.ts |
-| Page preview | Page preview | handles.test.ts, journey.test.ts, preview.test.ts |
+| Page URL | Page URL | handles.component.test.ts, journey.test.ts, preview.test.ts |
+| Page preview | Page preview | handles.component.test.ts, journey.test.ts, preview.test.ts |
 | Price | Price | entry-edit.test.ts, entry-form.test.ts |
 | Rating | Rating | detail.test.ts, globals.test.ts, journey.test.ts, list-filters.test.ts, progress.test.ts, rating.test.ts, status.test.ts |
-| Status | Status | entry-edit.test.ts, entry-form.test.ts, form-controls.test.ts, status.test.ts |
+| Status | Status | entry-edit.test.ts, entry-form.test.ts, form-controls.component.test.ts, status.test.ts |
 | Tags | Tags | journey.test.ts |
-| Title | Title | artist-manual.test.ts, autofill-errors.test.ts, autofill.test.ts, entry-edit.test.ts, entry-form.test.ts, entry-image.test.ts, form-controls.test.ts, list-filters.test.ts, tags.test.ts, unsaved.test.ts |
+| Title | Title | artist-manual.test.ts, SearchPanel.component.test.ts, autofill.test.ts, entry-edit.test.ts, entry-form.test.ts, entry-image.test.ts, form-controls.component.test.ts, list-filters.test.ts, tags.test.ts, unsaved.test.ts |
 | Tracks | Tracks | autofill.test.ts, entry-form.test.ts |
 | Type | Type | autofill.test.ts, entry-form.test.ts |
 | URL | URL | entry-edit.test.ts, entry-form.test.ts, preview.test.ts |
 | Year | Year | autofill.test.ts, entry-edit.test.ts, entry-form.test.ts |
-| Artist | Artist | artist-manual.test.ts, autofill.test.ts, form-controls.test.ts |
+| Artist | Artist | artist-manual.test.ts, autofill.test.ts, form-controls.component.test.ts |
 | Brand | Brand | domain-pages.test.ts, entry-edit.test.ts, entry-form.test.ts |
 | Piece | Piece | collections.test.ts, domain-pages.test.ts |
 | Album | Album | collections.test.ts |
@@ -403,9 +403,9 @@ Strings added by the redesign units 21 and 22 (kept inline in their components, 
 | Artists | Artists | domain-pages.test.ts |
 | Songs | Songs | domain-pages.test.ts |
 | Wardrobe | Wardrobe | domain-pages.test.ts, lists.test.ts |
-| Selected tags | Selected tags | form-controls.test.ts, tags.test.ts |
+| Selected tags | Selected tags | form-controls.component.test.ts, tags.test.ts |
 | Tag suggestions | Tag suggestions | tags.test.ts |
-| Search results | Search results | artist-autofill.test.ts, autofill.test.ts, journey.test.ts |
+| Search results | Search results | save.server.test.ts, autofill.test.ts, journey.test.ts |
 | Works | Works | artist-link.test.ts |
 | In progress | In progress | cards.test.ts, home.test.ts, journey.test.ts |
 | Want to listen | Want to listen | status.test.ts |
@@ -417,21 +417,21 @@ Strings added by the redesign units 21 and 22 (kept inline in their components, 
 | Wishlist | Wishlist | list-filters.test.ts, status.test.ts |
 | Owned | Owned | detail.test.ts, journey.test.ts, status.test.ts |
 | Dropped | Dropped | shelves.test.ts, status.test.ts |
-| No status | No status | artist-autofill.test.ts, status.test.ts |
+| No status | No status | save.server.test.ts, status.test.ts |
 | Cover could not be downloaded | Cover could not be downloaded | autofill.test.ts |
 | Couldn't save — try again | Couldn't save — try again | cards.test.ts, collection-popover.test.ts, status.test.ts |
 | Deleted | Deleted | delete.test.ts, transitions.test.ts |
 | Saved | Saved | entry-edit.test.ts, transitions.test.ts |
 | Enter a valid http or https URL | Enter a valid http or https URL | entry-form.test.ts, preview.test.ts |
 | Image is larger than 16 MB | Image is larger than 16 MB | entry-image.test.ts, settings.test.ts |
-| Unsupported image type | Unsupported image type | entry-image.test.ts, placeholders.test.ts, settings.test.ts |
+| Unsupported image type | Unsupported image type | entry-image.test.ts, HeroSlot.component.test.ts, settings.test.ts |
 | Name is required | Name is required | entry-form.test.ts |
 | Title is required | Title is required | entry-edit.test.ts, entry-form.test.ts, unsaved.test.ts |
-| No preview found | No preview found | handles.test.ts, journey.test.ts, preview.test.ts |
+| No preview found | No preview found | handles.component.test.ts, journey.test.ts, preview.test.ts |
 | Nothing matches | Nothing matches | list-filters.test.ts |
-| No photo yet | No photo yet | placeholders.test.ts, settings.test.ts |
-| No results | No results | autofill-errors.test.ts |
-| Search is unavailable right now | Search is unavailable right now | autofill-errors.test.ts |
+| No photo yet | No photo yet | HeroSlot.component.test.ts, settings.test.ts |
+| No results | No results | SearchPanel.component.test.ts |
+| Search is unavailable right now | Search is unavailable right now | SearchPanel.component.test.ts |
 | Already in your archive | Already in your archive | autofill.test.ts |
 | <Label>: one less / <Label>: one more | same | cards.test.ts, progress.test.ts, helpers.ts |
 | <Label> <current> of <total|unknown> (progress value button) | same | helpers.ts, progress.test.ts, cards.test.ts, autofill.test.ts |

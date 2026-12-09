@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
 import { DOMAINS } from '../src/lib/domains.ts';
 import { calm, open, reset, seed } from './helpers.ts';
 
@@ -31,7 +31,7 @@ test('Scenario: App pages load nothing from other origins', async ({ page, reque
 	];
 	for (const path of paths) {
 		await open(page, path);
-		await page.waitForLoadState('networkidle');
+		await page.evaluate(() => document.fonts.ready);
 	}
 
 	expect([...origins]).toEqual([new URL(baseURL!).origin]);
@@ -44,14 +44,13 @@ test('Scenario: Display and text fonts load from the app', async ({ page, reques
 		if (req.resourceType() === 'font') fontRequests.push(req.url());
 	});
 	await open(page, '/');
-	await page.waitForLoadState('networkidle');
-	const loaded = await page.evaluate(async () => {
-		await document.fonts.ready;
-		return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replaceAll('"', ''));
-	});
+	const loaded = () =>
+		page.evaluate(async () => {
+			await document.fonts.ready;
+			return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replaceAll('"', ''));
+		});
 
-	expect(loaded).toContain('Gilda Display');
-	expect(loaded).toContain('DM Sans');
+	await expect.poll(loaded).toEqual(expect.arrayContaining(['Gilda Display', 'DM Sans']));
 	expect(fontRequests.length).toBeGreaterThan(0);
 	for (const url of fontRequests) {
 		expect(new URL(url).origin).toBe(new URL(baseURL!).origin);

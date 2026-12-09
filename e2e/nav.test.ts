@@ -1,4 +1,5 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { Locator, Page } from '@playwright/test';
 import { calm, expectCurrent, open, reset, seed } from './helpers.ts';
 
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Main' });
@@ -13,7 +14,7 @@ const rect = async (el: Locator) => (await el.boundingBox())!;
 
 test.beforeEach(({ page }) => calm(page));
 
-test('Scenario: One Main navigation at every width', async ({ page }) => {
+test('Scenario: One Main navigation at every width @nightly', async ({ page }) => {
 	for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [844, 390], [1024, 768], [1280, 800]]) {
 		await page.setViewportSize({ width, height });
 		await open(page, '/music/albums');
@@ -37,8 +38,7 @@ test('Scenario: Tablets get the phone layout', async ({ page }) => {
 	}
 });
 
-test('Scenario: Top bar shows brand, six sections and Settings', async ({ page }, info) => {
-	test.skip(info.project.name !== 'desktop', 'the top bar is for desktop');
+test('Scenario: Top bar shows brand, six sections and Settings', async ({ page }) => {
 	await open(page, '/books');
 	const header = page.getByRole('banner');
 
@@ -48,8 +48,7 @@ test('Scenario: Top bar shows brand, six sections and Settings', async ({ page }
 	await expect(dock(page)).toBeHidden();
 });
 
-test('Scenario: Nav marks the current section', async ({ page }, info) => {
-	test.skip(info.project.name !== 'desktop', 'six sections are in the top bar');
+test('Scenario: Nav marks the current section', async ({ page }) => {
 	const current = { '/': 'Home', '/music': 'Music', '/fashion/pieces': 'Fashion', '/collections': 'Collections' };
 	for (const [path, label] of Object.entries(current)) {
 		await open(page, path);
@@ -62,8 +61,7 @@ test('Scenario: Nav marks the current section', async ({ page }, info) => {
 	await expect(page.getByRole('banner').getByRole('link', { name: 'Settings' })).toHaveAttribute('aria-current', 'page');
 });
 
-test('Scenario: Entry pages mark their domain', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'six sections are in the top bar');
+test('Scenario: Entry pages mark their domain', async ({ page, request }) => {
 	await reset(request);
 	const {
 		entries: [id]
@@ -76,8 +74,7 @@ test('Scenario: Entry pages mark their domain', async ({ page, request }, info) 
 	}
 });
 
-test('Nav marks the current section on the phone', async ({ page }, info) => {
-	test.skip(info.project.name !== 'phone', 'the phone bar');
+test('Nav marks the current section on the phone @phone', async ({ page }) => {
 	for (const [path, label] of Object.entries({ '/': 'Home', '/music': 'Music', '/fashion/pieces': 'Fashion' })) {
 		await open(page, path);
 
@@ -85,7 +82,7 @@ test('Nav marks the current section on the phone', async ({ page }, info) => {
 	}
 });
 
-test('Scenario: Content never sits under the navigation', async ({ page, request }) => {
+test('Scenario: Content never sits under the navigation @nightly', async ({ page, request }) => {
 	await reset(request);
 	await seed(request, { entries: albums(40) });
 	for (const [width, height] of [[390, 844], [768, 1024], [844, 390], [1280, 800]]) {
@@ -148,8 +145,7 @@ test('Scenario: Focused control is not hidden by the navigation', async ({ page,
 	}
 });
 
-test('Scenario: Scrolled top bar is a compact capsule', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'sets its own viewports');
+test('Scenario: Scrolled top bar is a compact capsule', async ({ page, request }) => {
 	await reset(request);
 	await seed(request, { entries: albums(40) });
 	await open(page, '/music/albums');
@@ -184,8 +180,7 @@ test('Scenario: Scrolled top bar is a compact capsule', async ({ page, request }
 	expect(await bar(page).evaluate((el) => getComputedStyle(el).position)).not.toBe('sticky');
 });
 
-test('Scenario: Capsule keeps clear of the selection bar and focus', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'desktop', 'sets its own viewports');
+test('Scenario: Capsule keeps clear of the selection bar and focus', async ({ page, request }) => {
 	await reset(request);
 	await seed(request, { entries: albums(40) });
 	for (const [width, height] of [[1024, 768], [1280, 800]]) {
@@ -218,8 +213,7 @@ test('Scenario: Capsule keeps clear of the selection bar and focus', async ({ pa
 	}
 });
 
-test('the floating "+" keeps a light rim, so it shows over the charcoal rating card', async ({ page, request }, info) => {
-	test.skip(info.project.name !== 'phone', 'the dock is the phone posture');
+test('the floating "+" keeps a light rim, so it shows over the charcoal rating card @phone', async ({ page, request }) => {
 	await calm(page);
 	await reset(request);
 	const {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
 import { calm, expectCurrent, expectWorld, open, openEntryMenu, reset, seed } from './helpers.ts';
 
 test.beforeEach(async ({ page, request }) => {
@@ -111,7 +111,7 @@ test('the cover shows the photo, or a placeholder with initials, and Edit links 
 	await expect(page.getByRole('img', { name: 'Nikes Remixed' }).getByText('NR')).toBeVisible();
 });
 
-test('detail shows the cover beside the facts on desktop, above them on the phone, and never overflows sideways', async ({ page, request }, info) => {
+test('detail shows the cover beside the facts on desktop, above them on the phone, and never overflows sideways @both', async ({ page, request }, info) => {
 	const {
 		entries: [id]
 	} = await seed(request, { entries: [{ type: 'album', title: 'Blonde', image: true, details: { year: 2016 } }] });

@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
+import type { Page } from '@playwright/test';
 import { calm, counts, open, photo, reset, seed } from './helpers.ts';
 
 test.beforeEach(async ({ page, request }) => {
@@ -11,7 +12,7 @@ const file = (page: Page) => page.getByLabel('Photo file');
 const preview = (page: Page) => page.getByRole('img', { name: 'Preview', exact: true });
 const MIB = 1024 * 1024;
 
-test('Scenario: Upload an image in the form', async ({ page, request }) => {
+test('Scenario: Upload an image in the form @smoke', async ({ page, request }) => {
 	await open(page, '/add/look?manual=1');
 	await page.getByLabel('Title', { exact: true }).fill('Fit check');
 	await file(page).setInputFiles(photo('fashion-look.jpg'));

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { expect, it } from 'vitest';
 
 function walk(dir: string): string[] {
 	return readdirSync(dir).flatMap((name) => {
@@ -9,15 +9,10 @@ function walk(dir: string): string[] {
 	});
 }
 
-describe('no star adapter is left', () => {
-	const files = walk('src').filter((file) => !file.endsWith('no-adapters.test.ts'));
+const files = walk('src').filter((file) => !file.endsWith('no-adapters.test.ts'));
 
-	it('has no StarRating.svelte', () => {
-		expect(files.filter((file) => file.endsWith('StarRating.svelte'))).toEqual([]);
-	});
-
-	it('has no code importing or defining starsFromRating', () => {
-		const hits = files.filter((file) => /\.(ts|svelte)$/.test(file) && readFileSync(file, 'utf8').includes('starsFromRating'));
-		expect(hits).toEqual([]);
-	});
+it('Scenario: No star adapter is left', () => {
+	expect(files.filter((file) => file.endsWith('StarRating.svelte'))).toEqual([]);
+	const hits = files.filter((file) => /\.(ts|svelte)$/.test(file) && readFileSync(file, 'utf8').includes('starsFromRating'));
+	expect(hits).toEqual([]);
 });

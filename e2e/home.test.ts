@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.ts';
 import { calm, cardTitles, open, plus, reset, seed, shelf } from './helpers.ts';
 
 test('Scenario: In progress shelf lists media in progress', async ({ page, request }) => {

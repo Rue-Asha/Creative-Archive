@@ -41,10 +41,10 @@ including non-ASCII, create new tags by typing a new name, and remove a tag befo
 #### Scenario: Typing an existing tag in other case reuses it
 - **WHEN** a seeded entry carries "Ästhetik", and "ÄSTHETIK" is typed and confirmed with Enter in another entry's tag input and saved
 - **THEN** the reopened edit form shows the chip "Ästhetik" and `GET /__test/counts` reports one tag
-- **proof:** e2e
+- **proof:** unit
 
 #### Scenario: Remove a tag
 - **WHEN** a tag chip's remove button is pressed in the edit form and the entry saved
 - **THEN** the reopened edit form no longer shows that tag
-- **proof:** e2e
+- **proof:** unit
 
