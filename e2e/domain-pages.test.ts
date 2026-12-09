@@ -134,6 +134,8 @@ test('Scenario: Unknown domain answers 404', async ({ page }) => {
 });
 
 test('Scenario: Sub-types sit below the title', async ({ page }) => {
+	// opens and measures 13 pages in one test: 2 s idle, 10 s on two loaded cores with three workers, over 30 s on the shared CI runner (timed out twice at 33 s, so at least 13x idle, nothing hangs)
+	test.slow();
 	for (const [domain, labels] of Object.entries(TABS)) {
 		for (const path of [`/${domain}`, ...labels.map((l) => `/${domain}/${slugs[l as keyof typeof slugs]}`)]) {
 			await open(page, path);

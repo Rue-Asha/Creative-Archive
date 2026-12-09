@@ -32,7 +32,7 @@ before the server starts, and SHALL poll `/healthz` until it answers before the 
 have no `webServer` block and every e2e test file SHALL import `test` from `./fixtures`. The server SHALL get
 `CREATIVE_ARCHIVE_TEST=1`, `PROTOCOL_HEADER=x-forwarded-proto`, `BODY_SIZE_LIMIT=17M` and `MOCKUP_PHOTOS_DIR` pointing at
 the repo's `fixtures/mockups`, and every request SHALL send `x-forwarded-proto: http`. Playwright SHALL use 3 workers in
-CI and 2 locally. Every e2e test SHALL wait for `html[data-hydrated]` before interacting.
+CI and 2 locally. In CI, `gate.yml` and `nightly.yml` SHALL set `PORT` for their job to 4200 or more. Every e2e test SHALL wait for `html[data-hydrated]` before interacting.
 
 #### Scenario: Each worker gets its own server and database
 - **WHEN** `PORT=4701 npm run proof:full` runs with two workers
@@ -43,6 +43,11 @@ CI and 2 locally. Every e2e test SHALL wait for `html[data-hydrated]` before int
 - **WHEN** Playwright replaces a crashed worker and the new worker has `workerIndex` 3 while `PORT` is 4173
 - **THEN** the fixture starts its server on 4176 with `.e2e/4176.db`
 - **proof:** unit
+
+#### Scenario: CI e2e ports stay clear of the runner instances' port range
+- **WHEN** `gate.yml` and `nightly.yml` are read
+- **THEN** each sets `PORT` for its job to a value of 4200 or more, because the `homelab-check` instances share one network namespace and each hands its jobs `PORT=4173+index`, so the workers' `PORT + workerIndex` would land on another repo's job port
+- **proof:** unit ("Regression: CI e2e ports stay clear of the runner instances' PORT range")
 
 #### Scenario: A stale worker database is removed
 - **WHEN** `.e2e/<port>.db`, `.e2e/<port>.db-wal` and `.e2e/<port>.db-shm` exist from an earlier run and the worker for that port starts
