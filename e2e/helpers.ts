@@ -180,7 +180,8 @@ export async function openSection(page: Page, name: string): Promise<void> {
 		return;
 	}
 	await main.getByRole('link', { name: 'Home', exact: true }).click();
-	await page.getByRole('link', { name: name === 'Collections' ? 'All collections' : 'Settings', exact: true }).click();
+	await expect(page).toHaveURL(/\/$/);
+	await page.locator('#main').getByRole('link', { name: name === 'Collections' ? 'All collections' : 'Settings', exact: true }).click();
 }
 
 // The context "+" button (named "Add"); the sheet it opens belongs to the caller's test.
