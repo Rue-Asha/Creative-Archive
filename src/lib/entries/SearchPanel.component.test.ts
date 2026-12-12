@@ -106,7 +106,8 @@ describe('SearchPanel', () => {
 		};
 		const screen = await render(SearchPanel, { type: 'book', onpick: vi.fn() });
 
-		await userEvent.type(screen.getByRole('searchbox'), 'Kitchen{Enter}');
+		await screen.getByRole('searchbox').fill('Kitchen');
+		await userEvent.keyboard('{Enter}');
 
 		await expect.element(screen.getByText('Search is unavailable right now')).toBeVisible();
 		expect(asked()).toEqual(['Kitchen']);
