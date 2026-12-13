@@ -1,6 +1,6 @@
 {
 	"name": "creative-archive",
-	"version": "0.3.1",
+	"version": "0.3.2",
 	"private": true,
 	"type": "module",
 	"engines": {
@@ -15,7 +15,7 @@
 		"test:unit": "vitest run --reporter=verbose",
 		"test:e2e": "playwright test --reporter=list",
 		"proof": "node scripts/fingerprint/check-slop.mjs && node scripts/fingerprint/check-drift.mjs && npm run check && npm run build && npm run test:unit",
-		"proof:full": "npm run proof && npm run test:e2e",
+		"proof:full": "npm run proof && npm run test:e2e -- --grep-invert @nightly",
 		"package": "npm run build && node scripts/package.mjs",
 		"coverage": "vitest run --coverage",
 		"coverage:e2e": "node scripts/e2e-coverage.mjs"
