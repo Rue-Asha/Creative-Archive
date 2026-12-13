@@ -35,7 +35,7 @@ test('Scenario: The check is named checks / build-and-test', () => {
 const job = (text: string, name: string) =>
 	text.match(new RegExp(`^ {2}${name}:\\n(?:(?: {4}.*)?\\n)*`, 'm'))?.[0] ?? '';
 
-const picker = 'Rue-Asha/ci/.github/workflows/picker.yml@071527fc630cd6f69523faecc875153526222a04 # v1.4.0';
+const picker = 'Rue-Asha/ci/.github/workflows/picker.yml@0b2633174086cb4eedff4d424e390d246025fca9 # v1.4.1';
 const fallback = "needs.pick.outputs.runner || '\"ubuntu-24.04\"'";
 
 test('Scenario: Check jobs wait for the pick', () => {
@@ -50,7 +50,7 @@ test('Scenario: Check jobs wait for the pick', () => {
 	expect(checks).toMatch(/^ {4}if: \$\{\{ !cancelled\(\) \}\}$/m);
 	expect(checks).toContain(`runner: \${{ ${fallback} }}`);
 	const baseline = job(ci, 'security-baseline');
-	expect(baseline).toMatch(/security-baseline\.yml@071527fc630cd6f69523faecc875153526222a04 # v1\.4\.0/);
+	expect(baseline).toMatch(/security-baseline\.yml@0b2633174086cb4eedff4d424e390d246025fca9 # v1\.4\.1/);
 	expect(baseline).not.toMatch(/needs:|runner:|if:/);
 	expect(ci.slice(ci.indexOf('\njobs:')).match(/^ {2}[\w-]+:$/gm)).toEqual(['  pick:', '  checks:', '  security-baseline:']);
 	const n = read('nightly.yml');
