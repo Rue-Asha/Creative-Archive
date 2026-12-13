@@ -7,10 +7,13 @@ through `#lib/...` (package.json `imports`) with the explicit `.ts` extension.
 ## Harness
 - proof: `npm run proof`
 - proof-full: `npm run proof:full`
+- proof-full-skip: `*.md, openspec/*, docs/*, .github/*, src/*.test.ts`
 - run: `npm run dev` → http://localhost:5173
 - package: `npm run package` → `dist/creative-archive-<version>.tgz` + `.sha256` (build, migrations, node_modules, package.json, lockfile)
 - ship: merge
 - release: tag
+
+`proof:full` skips `@nightly` like gate.yml.
 
 `proof` = svelte-check (`--fail-on-warnings`), build, vitest. `proof:full` adds Playwright. A test runs in the `desktop`
 project (1280×800) unless its title carries `@phone` (the `phone` project, 390×844 touch) or `@both` (both). Every

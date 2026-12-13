@@ -248,12 +248,12 @@ test('Scenario: One grouped monthly actions entry', () => {
 	expect(d).toMatch(/groups:\n\s+\S+:\n\s+patterns:\n\s+- "\*"/);
 });
 
-test('Scenario: Package and lockfile carry 0.3.1', () => {
+test('Scenario: Package and lockfile carry 0.3.2', () => {
 	const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
 	const lock = read('package-lock.json');
-	expect(read('package.json').version).toBe('0.3.1');
-	expect(lock.version).toBe('0.3.1');
-	expect(lock.packages[''].version).toBe('0.3.1');
+	expect(read('package.json').version).toBe('0.3.2');
+	expect(lock.version).toBe('0.3.2');
+	expect(lock.packages[''].version).toBe('0.3.2');
 });
 
 test('Scenario: Every setup-node step disables the package-manager cache', () => {
