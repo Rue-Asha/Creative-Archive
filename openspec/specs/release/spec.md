@@ -214,16 +214,16 @@ show in the Actions tab: it opens no pull request or issue.
 - **THEN** `DATABASE_PATH` points into a fresh temp directory
 - **proof:** unit ("Scenario: The database path is always explicit" in `scripts/release.test.ts`)
 
-### Requirement: Version 0.3.1
-`package.json` and `package-lock.json` SHALL carry version 0.3.1 (a patch bump: the change touches workflows, tests and scripts outside the tarball, no shipped code). After the change is merged, flow's shipper SHALL push tag `v0.3.1` so the release workflow builds, smokes and publishes `creative-archive-0.3.1.tgz` with its sha256.
+### Requirement: Version 0.3.2
+`package.json` and `package-lock.json` SHALL carry version 0.3.2 (a patch bump: the change touches package scripts, tests and docs outside the tarball, no shipped code). After the change is merged, flow's shipper SHALL push tag `v0.3.2` so the release workflow builds, smokes and publishes `creative-archive-0.3.2.tgz` with its sha256.
 
-#### Scenario: Package and lockfile carry 0.3.1
+#### Scenario: Package and lockfile carry 0.3.2
 - **WHEN** `package.json` and `package-lock.json` are read
-- **THEN** all three versions are "0.3.1"
-- **proof:** unit ("Scenario: Package and lockfile carry 0.3.1" in `scripts/workflows.test.ts`; the harness guard "Throw-away tests are gone" keeps `scripts/version.test.ts` absent)
+- **THEN** all three versions are "0.3.2"
+- **proof:** unit ("Scenario: Package and lockfile carry 0.3.2" in `scripts/workflows.test.ts`; the harness guard "Throw-away tests are gone" keeps `scripts/version.test.ts` absent)
 
-#### Scenario: Release v0.3.1 published
-- **WHEN** tag `v0.3.1` is pushed on the merged `main`
-- **THEN** the release workflow passes `check-tag`, `build` and `smoke`, a GitHub release v0.3.1 holds `creative-archive-0.3.1.tgz` and its `.sha256`, and `bump` opens the Homelab bump PR
+#### Scenario: Release v0.3.2 published
+- **WHEN** tag `v0.3.2` is pushed on the merged `main`
+- **THEN** the release workflow passes `check-tag`, `build` and `smoke`, a GitHub release v0.3.2 holds `creative-archive-0.3.2.tgz` and its `.sha256`, and `bump` opens the Homelab bump PR
 - **proof:** manual (runs on GitHub after the ship-time tag push)
 
