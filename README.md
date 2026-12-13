@@ -59,6 +59,10 @@ To go back, stop the service, put the copy in place and start 0.1.3.
 
 Releases are cut by tag; the ship runbook for `v0.1.0` and the release procedure are in [docs/release.md](docs/release.md).
 
+The release workflow refuses a tag that doesn't match `package.json` or isn't on `main`, then builds the tarball
+itself, boots it once (`/healthz` must answer 200), and only then publishes it with its checksum and a
+build-provenance attestation.
+
 ## Configuration
 
 The production server (`node build`) reads these environment variables:
